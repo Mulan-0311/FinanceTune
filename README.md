@@ -1,4 +1,31 @@
-# FinanceTune: LoRA fine-tuning pipeline for financial sentiment
+<div align="center">
+
+```
+███████╗██╗███╗   ██╗ █████╗ ███╗   ██╗ ██████╗███████╗████████╗██╗   ██╗███╗   ██╗███████╗
+██╔════╝██║████╗  ██║██╔══██╗████╗  ██║██╔════╝██╔════╝╚══██╔══╝██║   ██║████╗  ██║██╔════╝
+█████╗  ██║██╔██╗ ██║███████║██╔██╗ ██║██║     █████╗     ██║   ██║   ██║██╔██╗ ██║█████╗
+██╔══╝  ██║██║╚██╗██║██╔══██║██║╚██╗██║██║     ██╔══╝     ██║   ██║   ██║██║╚██╗██║██╔══╝
+██║     ██║██║ ╚████║██║  ██║██║ ╚████║╚██████╗███████╗   ██║   ╚██████╔╝██║ ╚████║███████╗
+╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝╚══════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═══╝╚══════╝
+```
+
+<img src="https://img.shields.io/badge/FinanceTune-LoRA_Fine--tuning-00d4ff?style=for-the-badge&logo=pytorch&logoColor=white"/>
+<img src="https://img.shields.io/badge/Financial-Sentiment-ff3366?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Open-Source-00ff88?style=for-the-badge"/>
+
+<br/>
+
+### FinanceTune: LoRA fine-tuning pipeline for financial sentiment
+
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+
+</div>
+
+---
 
 FinanceTune is a workspace for the full fine-tuning loop on a domain dataset:
 
@@ -17,6 +44,23 @@ FinanceTune is an engineering workspace, not an investment tool. It gives no
 financial advice, does not predict stock prices, and makes no accuracy claim
 until you measure one.
 
+---
+
+## Table of Contents
+
+- [What is real and what is external](#what-is-real-and-what-is-external)
+- [Layout](#layout)
+- [Setup](#setup)
+- [Run](#run)
+- [Use the sample dataset](#use-the-sample-dataset)
+- [Train in Colab](#train-in-colab)
+- [Evaluation rules](#evaluation-rules)
+- [API](#api)
+- [Tests](#tests)
+- [Limits and risks](#limits-and-risks)
+
+---
+
 ## What is real and what is external
 
 - Real: dataset validation, cleaning, splitting, checksums, LoRA parameter
@@ -28,6 +72,8 @@ until you measure one.
   a live worker.
 - Honest empty states: with no imported log there is no loss curve. With no
   model runtime there is no prediction.
+
+---
 
 ## Layout
 
@@ -48,6 +94,8 @@ data/           Bundled Financial PhraseBank sample
 artifacts/      Datasets, adapters, logs, evaluations, packages (generated)
 ```
 
+---
+
 ## Setup
 
 Python 3.10 or newer.
@@ -60,6 +108,8 @@ pip install -r requirements.txt
 
 The dashboard and API run without PyTorch. Install `requirements-ml.txt` only
 where you want local inference or training.
+
+---
 
 ## Run
 
@@ -88,12 +138,16 @@ Settings come from environment variables:
 | `FINANCETUNE_ARTIFACTS` | `artifacts/` | Uploads, splits, adapters, logs |
 | `FINANCETUNE_CORS_ORIGINS` | `http://localhost:8501,http://127.0.0.1:8501` | Allowed API origins |
 
+---
+
 ## Use the sample dataset
 
 Open Datasets, then press **Load sample dataset**. The file is the real
 Financial PhraseBank 1.0 `Sentences_75Agree.txt` content converted to CSV:
 3,453 rows (2,146 neutral, 887 positive, 420 negative), license
 CC BY-NC-SA 3.0. It is for non-commercial use.
+
+---
 
 ## Train in Colab
 
@@ -115,6 +169,8 @@ python training/train_lora.py --config training_config.yaml --output-dir outputs
 python training/evaluate_model.py --config training_config.yaml --model base
 ```
 
+---
+
 ## Evaluation rules
 
 - Both models use the same test rows, the same prompt and the same decoding.
@@ -123,6 +179,8 @@ python training/evaluate_model.py --config training_config.yaml --model base
 - Each evaluation stores the dataset version, the split id, the test checksum,
   the model version, the prompt and the decoding settings.
 - The comparison is refused if the two evaluations use different test sets.
+
+---
 
 ## API
 
@@ -141,6 +199,8 @@ Download endpoints: `GET /experiments/{id}/training-config`,
 `POST /predict` returns 503 when the model runtime is not installed. It does not
 return a made-up label.
 
+---
+
 ## Tests
 
 ```bash
@@ -150,6 +210,8 @@ pytest
 The tests cover CSV validation, duplicate removal, stratified splits,
 reproducibility, API error paths, adapter import safety, evaluation provenance
 and comparison.
+
+---
 
 ## Limits and risks
 
