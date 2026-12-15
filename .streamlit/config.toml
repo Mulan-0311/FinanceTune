@@ -1,0 +1,21 @@
+# Streamlit settings for FinanceTune.
+#
+# The app runs behind a preview proxy that rewrites the Host and Origin
+# headers, so Streamlit's browser-side origin checks must be off. The API
+# applies its own CORS list and security headers. Do not expose this app
+# directly to the internet without authentication.
+[server]
+headless = true
+address = "0.0.0.0"
+maxUploadSize = 10
+enableCORS = false
+enableXsrfProtection = false
+
+[theme]
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#1E293B"
+
+[browser]
+gatherUsageStats = false

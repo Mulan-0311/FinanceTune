@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Generated metadata and artifacts (never commit these)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+artifacts/adapters/*
+artifacts/evaluations/*
+artifacts/logs/*
+artifacts/packages/*
+artifacts/datasets/*
+artifacts/notebooks/*
+!artifacts/**/.gitkeep
+
+.pytest_cache/
+ipynb_checkpoints/
+.DS_Store

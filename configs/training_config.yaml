@@ -1,0 +1,49 @@
+# Starting point for a FinanceTune LoRA experiment.
+# The dashboard writes a full snapshot per experiment; this file documents
+# the same shape for reference and for manual runs.
+experiment:
+  id: exp_example
+  dataset_name: "Financial PhraseBank (sentences 75% agree)"
+  split_id: dsv_example:split
+  test_checksum: replace-with-real-checksum
+
+dataset:
+  text_column: text
+  label_column: label
+  splits:
+    train: splits/train.csv
+    validation: splits/validation.csv
+    test: splits/test.csv
+  seed: 42
+
+model:
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: main
+  quantization: none
+
+lora:
+  mode: lora
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  learning_rate: 0.0002
+  epochs: 2
+  batch_size: 1
+  gradient_accumulation: 8
+  max_sequence_length: 256
+  seed: 42
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+prompt:
+  template: "You are a financial sentiment classifier.\nReply with exactly one word: positive, negative, or neutral.\n\nSentence: {text}\nSentiment:"
+  decoding:
+    max_new_tokens: 4
+    do_sample: false
+    num_beams: 1

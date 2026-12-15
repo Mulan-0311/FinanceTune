@@ -1,0 +1,11 @@
+# Optional runtime for local training, evaluation and inference.
+# Install these only in a GPU environment (or a CPU machine for slow inference).
+# Tested together on CPU with Python 3.12 in December 2026.
+torch>=2.6,<3
+
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+
+# QLoRA only. Needs a CUDA GPU.
+bitsandbytes>=0.45
