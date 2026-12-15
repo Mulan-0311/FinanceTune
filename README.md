@@ -244,3 +244,21 @@ and comparison.
 <div align="center">
   <img src="assets/screenshots/experiments.png" alt="FinanceTune Experiments" width="90%"/>
 </div>
+
+### Training
+
+<div align="center">
+  <img src="assets/screenshots/training.png" alt="FinanceTune Training" width="90%"/>
+</div>
+
+### Evaluation
+
+<div align="center">
+  <img src="assets/screenshots/evaluation.png" alt="FinanceTune Evaluation" width="90%"/>
+</div>
+
+### Model Playground
+
+<div align="center">
+  <img src="assets/screenshots/model-playground.png" alt="FinanceTune Model Playground" width="90%"/>
+</div>
