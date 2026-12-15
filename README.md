@@ -58,6 +58,7 @@ until you measure one.
 - [API](#api)
 - [Tests](#tests)
 - [Limits and risks](#limits-and-risks)
+- [Screenshots](#screenshots)
 
 ---
 
@@ -221,3 +222,25 @@ and comparison.
 - Free hosting quotas change.
 - No authentication in this single-user build. Add authentication and
   resource-level authorization before a multi-user deployment.
+
+---
+
+## Screenshots
+
+### Dashboard
+
+<div align="center">
+  <img src="assets/screenshots/dashboard.png" alt="FinanceTune Dashboard" width="90%"/>
+</div>
+
+### Datasets
+
+<div align="center">
+  <img src="assets/screenshots/datasets.png" alt="FinanceTune Datasets" width="90%"/>
+</div>
+
+### Experiments
+
+<div align="center">
+  <img src="assets/screenshots/experiments.png" alt="FinanceTune Experiments" width="90%"/>
+</div>
