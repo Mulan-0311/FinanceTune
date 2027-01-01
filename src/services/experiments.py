@@ -310,7 +310,7 @@ def training_config(experiment: dict) -> dict:
 
 
 def write_config_files(experiment: dict) -> dict:
-    """Write config.yaml and training_config.json for an experiment."""
+    """Write config.yaml and training_config.json files for an experiment."""
     config = training_config(experiment)
     folder = ARTIFACT_DIR / "packages" / experiment["id"]
     folder.mkdir(parents=True, exist_ok=True)
