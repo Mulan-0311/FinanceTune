@@ -166,6 +166,7 @@ _lock = threading.Lock()
 
 
 def _get_predictor(experiment: dict) -> SentimentPredictor:
+    """Get or create a cached SentimentPredictor for the experiment."""
     status = runtime_status()
     if not status["available"]:
         raise RuntimeUnavailable(status["reason"], status["missing"])
