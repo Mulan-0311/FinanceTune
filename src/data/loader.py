@@ -28,10 +28,12 @@ class DatasetError(ValueError):
 
 
 def checksum_bytes(data: bytes) -> str:
+    """Compute SHA256 checksum of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def checksum_file(path: str | Path) -> str:
+    """Compute SHA256 checksum of a file."""
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
         for chunk in iter(lambda: handle.read(65536), b""):
