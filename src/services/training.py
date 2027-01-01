@@ -67,6 +67,7 @@ def _parse_log(data: bytes, filename: str) -> list[dict]:
 
 
 def _to_float(value) -> float | None:
+    """Convert a value to float, returning None for invalid values."""
     try:
         text = str(value).strip()
         if text in ("", "nan", "None"):
