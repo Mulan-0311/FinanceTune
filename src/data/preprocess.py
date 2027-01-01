@@ -34,6 +34,7 @@ def drop_missing_and_duplicates(
     *,
     drop_duplicates: bool = True,
 ) -> tuple[pd.DataFrame, list[str]]:
+    """Drop rows with missing/empty text or label, optionally drop duplicates."""
     actions: list[str] = []
     before = len(frame)
     frame = frame[(frame[text_column].astype(str).str.strip() != "")].copy()
