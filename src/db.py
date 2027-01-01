@@ -174,6 +174,7 @@ def transaction():
 
 
 def query(sql: str, params: tuple | dict = ()) -> list[sqlite3.Row]:
+    """Execute a SELECT query and return all rows."""
     init_db()
     with connect() as conn:
         return conn.execute(sql, params).fetchall()
