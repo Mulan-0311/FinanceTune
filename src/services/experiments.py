@@ -86,6 +86,7 @@ def create_experiment(
     lora_config: dict | None = None,
     owner_id: str = "local",
 ) -> dict:
+    """Create a new training experiment with LoRA configuration."""
     ensure_dirs()
     version = dataset_service.get_version(dataset_version_id)
     if not version:
