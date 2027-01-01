@@ -136,6 +136,7 @@ def import_results(
     status: str = "completed",
     notes: str = "",
 ) -> dict:
+    """Import training results (logs, adapter, metrics) from an external run."""
     ensure_dirs()
     experiment = experiment_service.get_experiment(experiment_id)
     if not experiment:
