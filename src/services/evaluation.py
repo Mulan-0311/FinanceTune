@@ -92,6 +92,7 @@ def parse_predictions(data: bytes, filename: str) -> list[dict]:
 
 
 def _test_frame(version: dict) -> pd.DataFrame:
+    """Return the test DataFrame for a dataset version."""
     frame = dataset_service.test_split(version)
     if not {"id", "text", "label"} <= set(frame.columns):
         raise EvaluationError("The test split file is missing required columns.")
