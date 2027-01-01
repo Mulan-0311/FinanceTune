@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import re
 
+WHITESPACE_RE = re.compile(r"\s+")
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
