@@ -183,6 +183,7 @@ def update_lora_config(experiment_id: str, config: dict) -> dict:
 
 
 def get_experiment(experiment_id: str) -> dict | None:
+    """Retrieve an experiment with all related data (dataset, LoRA config, jobs, artifacts)."""
     row = query_one("SELECT * FROM experiments WHERE id = ?", (experiment_id,))
     if not row:
         return None
