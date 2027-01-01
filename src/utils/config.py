@@ -5,6 +5,9 @@ deployments keep their data separate from the repository.
 """
 
 from __future__ import annotations
+from typing import TypeAlias
+
+PathLike: TypeAlias = str | os.PathLike
 
 import os
 from pathlib import Path
