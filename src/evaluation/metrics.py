@@ -1,15 +1,15 @@
-"""Classification metrics used for base and fine-tuned model comparison."""
+
+
 
 from __future__ import annotations
-
 from sklearn.metrics import (
+from src.utils.config import LABELS
+"""Classification metrics used for base and fine-tuned model comparison."""
+
     accuracy_score,
     confusion_matrix,
     precision_recall_fscore_support,
 )
-
-from src.utils.config import LABELS
-
 
 def compute_metrics(gold: list[str], predicted: list[str], labels: tuple[str, ...] = LABELS) -> dict:
     if len(gold) != len(predicted):
