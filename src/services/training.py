@@ -26,6 +26,7 @@ LOG_COLUMNS = ("step", "epoch", "train_loss", "validation_loss", "learning_rate"
 
 
 def _check_name(filename: str, extensions: tuple[str, ...]) -> None:
+    """Validate that the filename is safe and has the correct extension."""
     name = (filename or "").strip()
     if not name or name.startswith(".") or "/" in name or "\\" in name or ".." in name:
         raise TrainingImportError("The file name is not allowed.")
