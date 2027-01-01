@@ -42,6 +42,7 @@ def inspect_csv(
     label_column: str | None = None,
     label_map: dict | None = None,
 ) -> dict:
+    """Inspect a CSV file and return a validation report."""
     frame, encoding = loader.read_csv_bytes(data)
     report = loader.validate_frame(frame, text_column, label_column, label_map)
     report["encoding"] = encoding
