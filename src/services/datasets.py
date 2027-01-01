@@ -395,6 +395,7 @@ def preprocess_version(
 
 
 def test_split(version: dict) -> pd.DataFrame:
+    """Return the test split DataFrame for a dataset version."""
     if not version or not version.get("split"):
         raise DatasetServiceError(
             "This dataset version has no split. Run preprocessing first."
