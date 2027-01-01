@@ -90,7 +90,9 @@ def create_experiment(
     if not version:
         raise ExperimentError("Dataset version not found.")
     if not version.get("split"):
-        raise ExperimentError("Preprocess the dataset version before you create an experiment.")
+        raise ExperimentError(
+            "Preprocess the dataset version before you create an experiment."
+        )
 
     model = model_entry(model_id)
     if not model:
@@ -136,7 +138,9 @@ def create_experiment(
                 now,
             ),
         )
-    log_activity("experiment", f"Experiment created for {model['name']}.", experiment_id)
+    log_activity(
+        "experiment", f"Experiment created for {model['name']}.", experiment_id
+    )
     return get_experiment(experiment_id)
 
 
@@ -188,7 +192,9 @@ def get_experiment(experiment_id: str) -> dict | None:
         "name": experiment["model_id"],
     }
 
-    lora_row = query_one("SELECT * FROM lora_configs WHERE experiment_id = ?", (experiment_id,))
+    lora_row = query_one(
+        "SELECT * FROM lora_configs WHERE experiment_id = ?", (experiment_id,)
+    )
     if lora_row:
         lora = dict(lora_row)
         lora["target_modules"] = _decode_json(lora.pop("target_modules_json"), [])
@@ -207,7 +213,11 @@ def get_experiment(experiment_id: str) -> dict | None:
     )
     experiment["artifacts"] = [dict(item) for item in artifacts]
     experiment["adapter"] = next(
-        (item for item in experiment["artifacts"] if item["artifact_type"] == "lora_adapter"),
+        (
+            item
+            for item in experiment["artifacts"]
+            if item["artifact_type"] == "lora_adapter"
+        ),
         None,
     )
     evaluations = query(
@@ -256,7 +266,9 @@ def training_config(experiment: dict) -> dict:
         "model": {
             "id": experiment["model_id"],
             "revision": experiment.get("model_revision") or "main",
-            "quantization": "4bit-nf4" if experiment["lora"]["mode"] == "qlora" else "none",
+            "quantization": (
+                "4bit-nf4" if experiment["lora"]["mode"] == "qlora" else "none"
+            ),
         },
         "lora": {
             key: experiment["lora"][key]
@@ -329,14 +341,24 @@ def package_bytes(experiment: dict) -> bytes:
         archive.writestr("training_config.json", json.dumps(config, indent=2))
         archive.writestr("README.txt", _package_readme(experiment, config))
         for name in ("train", "validation", "test"):
-            source = Path(split["files"][{"validation": "validation", "train": "train", "test": "test"}[name]])
+            source = Path(
+                split["files"][
+                    {"validation": "validation", "train": "train", "test": "test"}[name]
+                ]
+            )
             if not source.exists():
                 raise ExperimentError(f"The split file for {name} is missing.")
             archive.write(source, f"splits/{name}.csv")
         archive.writestr(
-            "notebook.ipynb", json.dumps(build_notebook(config, experiment["id"]), indent=1)
+            "notebook.ipynb",
+            json.dumps(build_notebook(config, experiment["id"]), indent=1),
         )
-        for script in ("train_lora.py", "evaluate_model.py", "ft_common.py", "smoke_check.py"):
+        for script in (
+            "train_lora.py",
+            "evaluate_model.py",
+            "ft_common.py",
+            "smoke_check.py",
+        ):
             path = Path(__file__).resolve().parents[2] / "training" / script
             if path.exists():
                 archive.write(path, script)
@@ -392,7 +414,11 @@ def download_paths(experiment: dict) -> dict:
     notebook_path.write_bytes(notebook_bytes(experiment))
     package_path = written["yaml"].parent / f"{experiment['id']}_package.zip"
     package_path.write_bytes(package_bytes(experiment))
-    return {"config": written["yaml"], "notebook": notebook_path, "package": package_path}
+    return {
+        "config": written["yaml"],
+        "notebook": notebook_path,
+        "package": package_path,
+    }
 
 
 def defaults_for(experiment: dict | None = None) -> dict:

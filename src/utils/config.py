@@ -1,5 +1,3 @@
-
-
 from __future__ import annotations
 
 import os
@@ -68,7 +66,15 @@ LORA_DEFAULTS = {
     "gradient_accumulation": 8,
     "max_sequence_length": 256,
     "seed": 42,
-    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+    ],
 }
 
 LORA_BOUNDS = {
@@ -105,7 +111,15 @@ MODEL_REGISTRY = [
         "license": "Apache-2.0",
         "architectures": ["Qwen2ForCausalLM"],
         "hardware": "QLoRA: 6 GB VRAM. LoRA fp16: 6 GB VRAM. CPU works but is slow.",
-        "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ],
         "card_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
         "revision": "main",
     },
@@ -116,7 +130,15 @@ MODEL_REGISTRY = [
         "license": "Apache-2.0",
         "architectures": ["Qwen2ForCausalLM"],
         "hardware": "QLoRA: 8 GB VRAM. LoRA fp16: 12 GB VRAM.",
-        "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ],
         "card_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
         "revision": "main",
     },
@@ -127,7 +149,15 @@ MODEL_REGISTRY = [
         "license": "Qwen Research License",
         "architectures": ["Qwen2ForCausalLM"],
         "hardware": "QLoRA: 12 GB VRAM. LoRA fp16: 20 GB VRAM.",
-        "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ],
         "card_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
         "revision": "main",
     },

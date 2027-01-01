@@ -50,7 +50,11 @@ def _parse_log(data: bytes, filename: str) -> list[dict]:
         item["train_loss"] = _to_float(row.get(columns.get("train_loss", "")))
         item["validation_loss"] = _to_float(row.get(columns.get("validation_loss", "")))
         item["learning_rate"] = _to_float(row.get(columns.get("learning_rate", "")))
-        if item["train_loss"] is None and item["validation_loss"] is None and item["learning_rate"] is None:
+        if (
+            item["train_loss"] is None
+            and item["validation_loss"] is None
+            and item["learning_rate"] is None
+        ):
             raise TrainingImportError(
                 "The log needs at least one of train_loss, validation_loss or learning_rate."
             )
@@ -75,7 +79,9 @@ def _safe_extract_adapter(data: bytes, filename: str, target: Path) -> dict:
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile as exc:
-        raise TrainingImportError("The adapter file is not a valid zip archive.") from exc
+        raise TrainingImportError(
+            "The adapter file is not a valid zip archive."
+        ) from exc
 
     names = archive.namelist()
     for name in names:
@@ -83,7 +89,11 @@ def _safe_extract_adapter(data: bytes, filename: str, target: Path) -> dict:
             raise TrainingImportError("The adapter archive contains an unsafe path.")
     if "adapter_config.json" not in names:
         raise TrainingImportError("The adapter archive needs adapter_config.json.")
-    weights = [name for name in names if name.endswith(("adapter_model.safetensors", "adapter_model.bin"))]
+    weights = [
+        name
+        for name in names
+        if name.endswith(("adapter_model.safetensors", "adapter_model.bin"))
+    ]
     if not weights:
         raise TrainingImportError(
             "The adapter archive needs adapter_model.safetensors or adapter_model.bin."
@@ -94,14 +104,19 @@ def _safe_extract_adapter(data: bytes, filename: str, target: Path) -> dict:
         if name.endswith("/"):
             continue
         destination = (target / name).resolve()
-        if target.resolve() not in destination.parents and destination != target.resolve():
+        if (
+            target.resolve() not in destination.parents
+            and destination != target.resolve()
+        ):
             raise TrainingImportError("The adapter archive contains an unsafe path.")
         destination.parent.mkdir(parents=True, exist_ok=True)
         with archive.open(name) as source, open(destination, "wb") as out:
             shutil.copyfileobj(source, out)
 
     try:
-        config = json.loads((target / "adapter_config.json").read_text(encoding="utf-8"))
+        config = json.loads(
+            (target / "adapter_config.json").read_text(encoding="utf-8")
+        )
     except (OSError, ValueError) as exc:
         raise TrainingImportError("adapter_config.json is not valid JSON.") from exc
     return {"config": config, "weights": weights[0]}
@@ -210,7 +225,14 @@ def import_results(
             conn.execute(
                 "INSERT INTO model_artifacts (id, experiment_id, artifact_type, artifact_path,"
                 " checksum, created_at) VALUES (?,?,?,?,?,?)",
-                (new_id("art"), experiment_id, "metrics_report", str(path), loader.checksum_bytes(data), now_iso()),
+                (
+                    new_id("art"),
+                    experiment_id,
+                    "metrics_report",
+                    str(path),
+                    loader.checksum_bytes(data),
+                    now_iso(),
+                ),
             )
 
     if log_file:
@@ -280,9 +302,20 @@ def job_metrics_csv(job: dict) -> bytes:
         writer.writerow({key: metric.get(key) for key in LOG_COLUMNS})
     return buffer.getvalue().encode("utf-8")
 
-
     def _validate_lora_config(self, config: dict) -> None:
         """Validate LoRA configuration has all required keys."""
-        required = {"mode", "rank", "alpha", "dropout", "learning_rate", "epochs", "batch_size", "gradient_accumulation", "max_sequence_length", "seed", "target_modules"}
+        required = {
+            "mode",
+            "rank",
+            "alpha",
+            "dropout",
+            "learning_rate",
+            "epochs",
+            "batch_size",
+            "gradient_accumulation",
+            "max_sequence_length",
+            "seed",
+            "target_modules",
+        }
         if not required.issubset(config.keys()):
             raise ValueError("Missing required LoRA config keys")

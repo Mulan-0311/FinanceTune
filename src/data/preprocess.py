@@ -8,6 +8,7 @@ from typing import Any, Protocol
 class Tokenizer(Protocol):
     def encode(self, text: str) -> list[int]: ...
 
+
 import hashlib
 import re
 
@@ -47,7 +48,9 @@ def drop_missing_and_duplicates(
         frame = frame.drop_duplicates(subset=[text_column, label_column], keep="first")
         removed = before - len(frame)
         if removed:
-            actions.append(f"Removed {removed} exact duplicate row(s), keeping the first.")
+            actions.append(
+                f"Removed {removed} exact duplicate row(s), keeping the first."
+            )
     return frame.reset_index(drop=True), actions
 
 
@@ -96,8 +99,12 @@ def split_frame(
             stratify=stratify_second,
         )
     except ValueError as exc:
-        warnings.append(f"Stratified split was not possible ({exc}). Used a random split.")
-        rest, test_frame = train_test_split(frame, test_size=test, random_state=seed, shuffle=True)
+        warnings.append(
+            f"Stratified split was not possible ({exc}). Used a random split."
+        )
+        rest, test_frame = train_test_split(
+            frame, test_size=test, random_state=seed, shuffle=True
+        )
         val_share = validation / (train + validation)
         train_frame, val_frame = train_test_split(
             rest, test_size=val_share, random_state=seed, shuffle=True
@@ -107,7 +114,11 @@ def split_frame(
     val_frame = val_frame.reset_index(drop=True)
     test_frame = test_frame.reset_index(drop=True)
 
-    for name, part in (("train", train_frame), ("validation", val_frame), ("test", test_frame)):
+    for name, part in (
+        ("train", train_frame),
+        ("validation", val_frame),
+        ("test", test_frame),
+    ):
         if len(part) == 0:
             raise ValueError(f"The {name} split is empty. Change the proportions.")
 
@@ -129,7 +140,9 @@ def assign_ids(frame: pd.DataFrame, prefix: str, salt: str) -> pd.DataFrame:
     """Give every row a stable id that does not change between runs."""
     ids = []
     for position, text in enumerate(frame["text"].astype(str)):
-        digest = hashlib.sha256(f"{salt}|{position}|{text}".encode("utf-8")).hexdigest()[:12]
+        digest = hashlib.sha256(
+            f"{salt}|{position}|{text}".encode("utf-8")
+        ).hexdigest()[:12]
         ids.append(f"{prefix}_{digest}")
     frame = frame.copy()
     frame.insert(0, "id", ids)

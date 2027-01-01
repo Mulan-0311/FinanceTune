@@ -8,9 +8,15 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.utils.config import (ALLOWED_ENCODINGS, ALLOWED_EXTENSIONS,
-                              DEFAULT_LABEL_MAP, LABEL_ALIASES, LABELS,
-                              MAX_UPLOAD_BYTES, PREVIEW_ROWS)
+from src.utils.config import (
+    ALLOWED_ENCODINGS,
+    ALLOWED_EXTENSIONS,
+    DEFAULT_LABEL_MAP,
+    LABEL_ALIASES,
+    LABELS,
+    MAX_UPLOAD_BYTES,
+    PREVIEW_ROWS,
+)
 
 
 class DatasetError(ValueError):
@@ -97,7 +103,12 @@ def normalise_label(value: str, label_map: dict[str, str] | None = None) -> str 
     raw = str(value).strip()
     mapping = {**DEFAULT_LABEL_MAP, **LABEL_ALIASES}
     if label_map:
-        mapping.update({str(k).strip().lower(): str(v).strip().lower() for k, v in label_map.items()})
+        mapping.update(
+            {
+                str(k).strip().lower(): str(v).strip().lower()
+                for k, v in label_map.items()
+            }
+        )
     key = raw.lower()
     return mapping.get(key)
 
@@ -137,7 +148,9 @@ def validate_frame(
         return report
 
     if text_column == label_column:
-        report["errors"].append("The text column and the label column must be different.")
+        report["errors"].append(
+            "The text column and the label column must be different."
+        )
         report["preview"] = _preview(frame, text_column, label_column)
         return report
 
@@ -158,9 +171,8 @@ def validate_frame(
     counts = mapped.dropna().value_counts()
     report["labels"] = {label: int(counts.get(label, 0)) for label in LABELS}
 
-    duplicate_mask = (
-        frame.assign(_text=text, _label=label_raw)
-        .duplicated(subset=["_text", "_label"], keep="first")
+    duplicate_mask = frame.assign(_text=text, _label=label_raw).duplicated(
+        subset=["_text", "_label"], keep="first"
     )
     report["duplicate_count"] = int(duplicate_mask.sum())
 
@@ -216,7 +228,13 @@ def _preview(
     return rows
 
 
-def label_distribution(frame: pd.DataFrame, label_column: str, label_map: dict | None) -> dict:
-    values = frame[label_column].astype(str).map(lambda value: normalise_label(value, label_map))
+def label_distribution(
+    frame: pd.DataFrame, label_column: str, label_map: dict | None
+) -> dict:
+    values = (
+        frame[label_column]
+        .astype(str)
+        .map(lambda value: normalise_label(value, label_map))
+    )
     counts = values.dropna().value_counts()
     return {label: int(counts.get(label, 0)) for label in LABELS}

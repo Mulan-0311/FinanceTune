@@ -10,9 +10,14 @@ import pandas as pd
 from src.data import loader
 from src.data import preprocess as prep
 from src.db import log_activity, new_id, now_iso, query, query_one, transaction
-from src.utils.config import (ARTIFACT_DIR, DEFAULT_SPLIT, LABELS,
-                              SAMPLE_DATASET_INFO, SAMPLE_DATASET_PATH,
-                              ensure_dirs)
+from src.utils.config import (
+    ARTIFACT_DIR,
+    DEFAULT_SPLIT,
+    LABELS,
+    SAMPLE_DATASET_INFO,
+    SAMPLE_DATASET_PATH,
+    ensure_dirs,
+)
 
 
 class DatasetServiceError(ValueError):
@@ -43,7 +48,9 @@ def inspect_csv(
     report["text_column"] = text_column
     report["label_column"] = label_column
 
-    numeric = set(frame[label_column].astype(str).str.strip()) if label_column else set()
+    numeric = (
+        set(frame[label_column].astype(str).str.strip()) if label_column else set()
+    )
     if label_column and numeric and numeric <= {"0", "1", "2"}:
         report["warnings"].append(
             "Numeric labels were mapped with the Financial PhraseBank convention "
@@ -51,7 +58,11 @@ def inspect_csv(
         )
     if report["unmapped_labels"]:
         report["label_mapping_suggestion"] = {
-            value: ("negative" if "neg" in value.lower() else "positive" if "pos" in value.lower() else "neutral")
+            value: (
+                "negative"
+                if "neg" in value.lower()
+                else "positive" if "pos" in value.lower() else "neutral"
+            )
             for value in report["unmapped_labels"]
         }
     return report
@@ -81,7 +92,9 @@ def save_dataset(
     report["text_column"] = text_column
     report["label_column"] = label_column
     if report["unmapped_labels"]:
-        report["errors"].append("Map or remove the unknown label values before training.")
+        report["errors"].append(
+            "Map or remove the unknown label values before training."
+        )
     report["valid"] = not report["errors"]
 
     dataset_id = new_id("ds")
@@ -133,7 +146,10 @@ def create_sample_dataset() -> dict:
         " WHERE d.source = 'sample' ORDER BY v.version DESC LIMIT 1"
     )
     if existing:
-        return {"dataset": get_dataset(existing["dataset_id"]), "version": get_version(existing["version_id"])}
+        return {
+            "dataset": get_dataset(existing["dataset_id"]),
+            "version": get_version(existing["version_id"]),
+        }
 
     if not SAMPLE_DATASET_PATH.exists():
         raise DatasetServiceError(
@@ -186,7 +202,9 @@ def list_datasets() -> list[dict]:
     for row in rows:
         dataset = get_dataset(row["id"])
         if dataset:
-            dataset["latest_version"] = dataset["versions"][0] if dataset["versions"] else None
+            dataset["latest_version"] = (
+                dataset["versions"][0] if dataset["versions"] else None
+            )
             datasets.append(dataset)
     return datasets
 
@@ -246,11 +264,14 @@ def preprocess_version(
     )
     actions.extend(clean_actions)
 
-    mapped = working["label"].map(lambda value: loader.normalise_label(value, label_map))
+    mapped = working["label"].map(
+        lambda value: loader.normalise_label(value, label_map)
+    )
     unmapped = working.loc[mapped.isna(), "label"].unique().tolist()
     if unmapped:
         raise DatasetServiceError(
-            "These label values have no mapping: " + ", ".join(sorted(map(str, unmapped)))
+            "These label values have no mapping: "
+            + ", ".join(sorted(map(str, unmapped)))
         )
     working["label"] = mapped
     if label_map:
@@ -292,13 +313,16 @@ def preprocess_version(
     val_frame.to_csv(paths["validation"], index=False)
     test_frame.to_csv(paths["test"], index=False)
 
-    next_version = int(
-        query_one(
-            "SELECT MAX(version) AS latest FROM dataset_versions WHERE dataset_id = ?",
-            (source_version["dataset_id"],),
-        )["latest"]
-        or 0
-    ) + 1
+    next_version = (
+        int(
+            query_one(
+                "SELECT MAX(version) AS latest FROM dataset_versions WHERE dataset_id = ?",
+                (source_version["dataset_id"],),
+            )["latest"]
+            or 0
+        )
+        + 1
+    )
 
     split_id = f"{new_version_id}:split"
     split_meta.update(
@@ -365,6 +389,8 @@ def preprocess_version(
 
 def test_split(version: dict) -> pd.DataFrame:
     if not version or not version.get("split"):
-        raise DatasetServiceError("This dataset version has no split. Run preprocessing first.")
+        raise DatasetServiceError(
+            "This dataset version has no split. Run preprocessing first."
+        )
     path = version["split"]["files"]["test"]
     return loader.read_csv_path(path)

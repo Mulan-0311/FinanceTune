@@ -1,16 +1,22 @@
+"""Evaluation metrics for FinanceTune.
 
-
+Provides accuracy, F1-score, and other classification metrics.
+"""
 
 from __future__ import annotations
 
-from sklearn.metrics import (LABELS, """Classification, accuracy_score, and,
-                             base, comparison.""", confusion_matrix,
-                             fine-tuned, for, from, import, metrics, model,
-                             precision_recall_fscore_support, src.utils.config,
-                             used)
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    precision_recall_fscore_support,
+)
+
+from src.utils.config import LABELS
 
 
-def compute_metrics(gold: list[str], predicted: list[str], labels: tuple[str, ...] = LABELS) -> dict:
+def compute_metrics(
+    gold: list[str], predicted: list[str], labels: tuple[str, ...] = LABELS
+) -> dict:
     if len(gold) != len(predicted):
         raise ValueError("The number of gold labels and predictions must match.")
     if not gold:
@@ -19,9 +25,7 @@ def compute_metrics(gold: list[str], predicted: list[str], labels: tuple[str, ..
     labels = tuple(labels)
     unknown = sorted({label for label in [*gold, *predicted] if label not in labels})
     if unknown:
-        raise ValueError(
-            "These labels are not part of the task: " + ", ".join(unknown)
-        )
+        raise ValueError("These labels are not part of the task: " + ", ".join(unknown))
 
     precision, recall, f1, support = precision_recall_fscore_support(
         gold, predicted, labels=list(labels), average=None, zero_division=0

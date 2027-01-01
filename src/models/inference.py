@@ -12,8 +12,7 @@ import json
 import threading
 from pathlib import Path
 
-from src.utils.config import (DECODING_DEFAULTS, LABELS, PROMPT_TEMPLATE,
-                              model_entry)
+from src.utils.config import DECODING_DEFAULTS, LABELS, PROMPT_TEMPLATE, model_entry
 
 MAX_INPUT_CHARS = 2000
 
@@ -58,14 +57,20 @@ def parse_label(text: str) -> str | None:
     for label in LABELS:
         if label in lowered:
             first = min(lowered.find(item) for item in LABELS if item in lowered)
-            return next(item for item in LABELS if item in lowered and lowered.find(item) == first)
+            return next(
+                item
+                for item in LABELS
+                if item in lowered and lowered.find(item) == first
+            )
     return None
 
 
 class SentimentPredictor:
     """Lazy wrapper around a causal language model and an optional adapter."""
 
-    def __init__(self, base_model: str, adapter_dir: str | None = None, mode: str = "lora"):
+    def __init__(
+        self, base_model: str, adapter_dir: str | None = None, mode: str = "lora"
+    ):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -115,7 +120,9 @@ class SentimentPredictor:
             )
         else:
             rendered = prompt
-        inputs = self.tokenizer(rendered, return_tensors="pt", truncation=True, max_length=2048)
+        inputs = self.tokenizer(
+            rendered, return_tensors="pt", truncation=True, max_length=2048
+        )
         inputs = {key: value.to(self.device) for key, value in inputs.items()}
         with torch.no_grad():
             output = self.model.generate(
@@ -127,7 +134,8 @@ class SentimentPredictor:
                 return_dict_in_generate=True,
             )
         generated = self.tokenizer.decode(
-            output.sequences[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True
+            output.sequences[0][inputs["input_ids"].shape[1] :],
+            skip_special_tokens=True,
         ).strip()
         label = parse_label(generated)
 
@@ -163,9 +171,13 @@ def _get_predictor(experiment: dict) -> SentimentPredictor:
     with _lock:
         if key not in _cache:
             try:
-                _cache[key] = SentimentPredictor(experiment["model_id"], adapter_dir, mode)
+                _cache[key] = SentimentPredictor(
+                    experiment["model_id"], adapter_dir, mode
+                )
             except Exception as exc:  # pragma: no cover - depends on model download
-                raise RuntimeUnavailable(f"The model could not be loaded: {exc}") from exc
+                raise RuntimeUnavailable(
+                    f"The model could not be loaded: {exc}"
+                ) from exc
         return _cache[key]
 
 
@@ -174,7 +186,9 @@ def predict(experiment: dict, text: str) -> dict:
     if not clean:
         raise InferenceError("Enter some text to classify.")
     if len(clean) > MAX_INPUT_CHARS:
-        raise InferenceError(f"The text is too long. Use at most {MAX_INPUT_CHARS} characters.")
+        raise InferenceError(
+            f"The text is too long. Use at most {MAX_INPUT_CHARS} characters."
+        )
     predictor = _get_predictor(experiment)
     result = predictor.predict(clean)
     adapter = experiment.get("adapter")
@@ -186,7 +200,9 @@ def predict(experiment: dict, text: str) -> dict:
         "model": {
             "base_model": experiment["model_id"],
             "revision": experiment.get("model_revision") or "main",
-            "adapter_version": f"adapter:{adapter['checksum'][:12]}" if adapter else None,
+            "adapter_version": (
+                f"adapter:{adapter['checksum'][:12]}" if adapter else None
+            ),
             "experiment_id": experiment["id"],
         },
         "disclaimer": (

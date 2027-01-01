@@ -11,12 +11,16 @@ import pandas as pd
 
 from src.data import loader
 from src.db import log_activity, new_id, now_iso, query, query_one, transaction
-from src.evaluation.metrics import (compare_metrics, compute_metrics,
-                                    confusion_rows)
+from src.evaluation.metrics import compare_metrics, compute_metrics, confusion_rows
 from src.services import datasets as dataset_service
 from src.services import experiments as experiment_service
-from src.utils.config import (ARTIFACT_DIR, DECODING_DEFAULTS, LABELS,
-                              PROMPT_TEMPLATE, ensure_dirs)
+from src.utils.config import (
+    ARTIFACT_DIR,
+    DECODING_DEFAULTS,
+    LABELS,
+    PROMPT_TEMPLATE,
+    ensure_dirs,
+)
 
 
 class EvaluationError(ValueError):
@@ -112,16 +116,22 @@ def import_predictions(
     if not version or not version.get("split"):
         raise EvaluationError("The experiment dataset has no test split.")
     if model_kind == "lora" and not experiment.get("adapter"):
-        raise EvaluationError("Import the LoRA adapter before you evaluate the fine-tuned model.")
+        raise EvaluationError(
+            "Import the LoRA adapter before you evaluate the fine-tuned model."
+        )
 
     test = _test_frame(version)
     predictions = parse_predictions(data, filename)
 
-    expected = {str(row["id"]): str(row["label"]).strip().lower() for _, row in test.iterrows()}
+    expected = {
+        str(row["id"]): str(row["label"]).strip().lower() for _, row in test.iterrows()
+    }
     seen: dict[str, dict] = {}
     for item in predictions:
         if item["id"] in seen:
-            raise EvaluationError(f"Prediction id '{item['id']}' appears more than once.")
+            raise EvaluationError(
+                f"Prediction id '{item['id']}' appears more than once."
+            )
         seen[item["id"]] = item
 
     missing = sorted(set(expected) - set(seen))
@@ -182,10 +192,14 @@ def import_predictions(
         writer = csv.DictWriter(handle, fieldnames=["id", "text", "gold", "pred"])
         writer.writeheader()
         for item in ordered:
-            writer.writerow({**item, "text": text_by_id.get(item["id"], item["text"])[:2000]})
+            writer.writerow(
+                {**item, "text": text_by_id.get(item["id"], item["text"])[:2000]}
+            )
 
     if model_kind == "base":
-        default_version = f"{experiment['model_id']}@{experiment.get('model_revision') or 'main'}"
+        default_version = (
+            f"{experiment['model_id']}@{experiment.get('model_revision') or 'main'}"
+        )
     else:
         default_version = f"adapter:{experiment['adapter']['checksum'][:12]}"
     provenance = {
@@ -285,10 +299,12 @@ def compare(experiment_id: str) -> dict:
         raise EvaluationError(
             "The two evaluations use different test splits, so a comparison is not valid."
         )
-    if base["metrics"].get("provenance", {}).get("test_checksum") != tuned["metrics"].get(
-        "provenance", {}
-    ).get("test_checksum"):
-        raise EvaluationError("The test set checksums differ. Re-run both evaluations on the same split.")
+    if base["metrics"].get("provenance", {}).get("test_checksum") != tuned[
+        "metrics"
+    ].get("provenance", {}).get("test_checksum"):
+        raise EvaluationError(
+            "The test set checksums differ. Re-run both evaluations on the same split."
+        )
 
     comparison = compare_metrics(base["metrics"], tuned["metrics"])
     per_class = {}
@@ -298,7 +314,9 @@ def compare(experiment_id: str) -> dict:
         per_class[label] = {
             "base_f1": base_class.get("f1"),
             "tuned_f1": tuned_class.get("f1"),
-            "delta_f1": round(float(tuned_class.get("f1", 0)) - float(base_class.get("f1", 0)), 4),
+            "delta_f1": round(
+                float(tuned_class.get("f1", 0)) - float(base_class.get("f1", 0)), 4
+            ),
             "support": tuned_class.get("support"),
         }
 

@@ -21,7 +21,11 @@ print(sorted(os.listdir(".")))
 
 
 def _md(text: str) -> dict:
-    return {"cell_type": "markdown", "metadata": {}, "source": text.splitlines(keepends=True)}
+    return {
+        "cell_type": "markdown",
+        "metadata": {},
+        "source": text.splitlines(keepends=True),
+    }
 
 
 def _code(text: str) -> dict:
@@ -51,9 +55,13 @@ def build_notebook(config: dict, experiment_id: str) -> dict:
             "This notebook trains only on the training split. The test split is used once, "
             "at the end, for reporting.\n"
         ),
-        _md("## 1. Install pinned packages\nCompatibility between Transformers, PEFT, TRL and BitsAndBytes is version-specific. Keep these pins."),
+        _md(
+            "## 1. Install pinned packages\nCompatibility between Transformers, PEFT, TRL and BitsAndBytes is version-specific. Keep these pins."
+        ),
         _code(INSTALL),
-        _md("## 2. Upload the experiment package\nDownload it from FinanceTune under Model Export."),
+        _md(
+            "## 2. Upload the experiment package\nDownload it from FinanceTune under Model Export."
+        ),
         _code(SETUP.replace("{experiment_id}", experiment_id)),
         _md(
             "## 3. Smoke check on CPU\n"
@@ -82,7 +90,9 @@ def build_notebook(config: dict, experiment_id: str) -> dict:
             "def to_text(row):\n"
             "    return PROMPT.replace('{text}', str(row['text'])) + ' ' + str(row['label'])\n"
         ),
-        _md("## 6. Train the adapter\nThis writes `adapter/`, `training_log.csv`, `validation_metrics.json` and `test_predictions.jsonl`."),
+        _md(
+            "## 6. Train the adapter\nThis writes `adapter/`, `training_log.csv`, `validation_metrics.json` and `test_predictions.jsonl`."
+        ),
         _code(
             "!python train_lora.py --config training_config.yaml --output-dir outputs\n"
         ),
@@ -105,7 +115,9 @@ def build_notebook(config: dict, experiment_id: str) -> dict:
             "## 8. Evaluate the base model on the same test split\n"
             "Run this after training. It uses the same prompt and decoding settings."
         ),
-        _code("!python evaluate_model.py --config training_config.yaml --model base --output-dir outputs_base\n"),
+        _code(
+            "!python evaluate_model.py --config training_config.yaml --model base --output-dir outputs_base\n"
+        ),
         _md(
             "## 9. Download the results\n"
             "Upload `adapter_upload.zip`, `training_log.csv` and both prediction files to FinanceTune."
