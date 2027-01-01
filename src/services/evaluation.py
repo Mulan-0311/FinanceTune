@@ -28,6 +28,7 @@ class EvaluationError(ValueError):
 
 
 def _decode_json(value, default=None):
+    """Decode a JSON string from the database, returning default on failure."""
     if value is None:
         return default
     try:
