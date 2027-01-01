@@ -181,6 +181,7 @@ def query(sql: str, params: tuple | dict = ()) -> list[sqlite3.Row]:
 
 
 def query_one(sql: str, params: tuple | dict = ()) -> sqlite3.Row | None:
+    """Execute a SELECT query and return the first row or None."""
     rows = query(sql, params)
     return rows[0] if rows else None
 
