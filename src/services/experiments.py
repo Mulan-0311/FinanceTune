@@ -431,6 +431,7 @@ def download_paths(experiment: dict) -> dict:
 
 
 def defaults_for(experiment: dict | None = None) -> dict:
+    """Get default LoRA configuration, optionally from an existing experiment."""
     if experiment and experiment.get("lora"):
         return {
             key: experiment["lora"][key]
