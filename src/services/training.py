@@ -293,6 +293,7 @@ def get_status(job_id: str) -> dict | None:
 
 
 def latest_job(experiment_id: str) -> dict | None:
+    """Get the latest training job for an experiment."""
     row = query_one(
         "SELECT id FROM training_jobs WHERE experiment_id = ? ORDER BY imported_at DESC LIMIT 1",
         (experiment_id,),
