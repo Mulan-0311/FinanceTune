@@ -447,6 +447,6 @@ def prompt_and_decoding() -> dict:
 
 
 def unused_split_check(version: dict) -> list[str]:
-    """Return split warnings for display."""
+    """Return split warnings for display in the UI."""
     split = (version or {}).get("split") or {}
     return list(split.get("warnings", []))
