@@ -412,6 +412,7 @@ def mark_status(experiment_id: str, status: str) -> None:
 
 
 def model_catalogue() -> list[dict]:
+    """Return the list of supported models for training."""
     return MODEL_REGISTRY
 
 
