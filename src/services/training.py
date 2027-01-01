@@ -302,6 +302,7 @@ def latest_job(experiment_id: str) -> dict | None:
 
 
 def job_metrics_csv(job: dict) -> bytes:
+    """Generate a CSV export of training job metrics."""
     buffer = io.StringIO()
     writer = csv.DictWriter(buffer, fieldnames=list(LOG_COLUMNS))
     writer.writeheader()
