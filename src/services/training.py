@@ -78,6 +78,7 @@ def _to_float(value) -> float | None:
 
 
 def _safe_extract_adapter(data: bytes, filename: str, target: Path) -> dict:
+    """Safely extract a LoRA adapter zip archive to the target directory."""
     _check_name(filename, (".zip",))
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
