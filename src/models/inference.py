@@ -51,10 +51,12 @@ def runtime_status() -> dict:
 
 
 def build_prompt(text: str) -> str:
+    """Build a prompt for sentiment classification."""
     return PROMPT_TEMPLATE.format(text=text.strip())
 
 
 def parse_label(text: str) -> str | None:
+    """Parse a sentiment label from generated text."""
     lowered = text.lower()
     for label in LABELS:
         if label in lowered:
