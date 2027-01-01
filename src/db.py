@@ -149,6 +149,7 @@ def connect() -> sqlite3.Connection:
 
 
 def init_db() -> None:
+    """Initialize database schema if not already initialized."""
     global _initialised
     if _initialised:
         return
