@@ -140,6 +140,7 @@ def new_id(prefix: str) -> str:
 
 
 def connect() -> sqlite3.Connection:
+    """Create a new database connection with row factory."""
     ensure_dirs()
     conn = sqlite3.connect(DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
