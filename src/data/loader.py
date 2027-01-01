@@ -239,6 +239,7 @@ def _preview(
 def label_distribution(
     frame: pd.DataFrame, label_column: str, label_map: dict | None
 ) -> dict:
+    """Compute the label distribution for a DataFrame."""
     values = (
         frame[label_column]
         .astype(str)
