@@ -240,6 +240,7 @@ def list_experiments() -> list[dict]:
 
 
 def training_config(experiment: dict) -> dict:
+    """Build the complete training configuration dictionary for an experiment."""
     if not experiment.get("lora"):
         raise ExperimentError("This experiment has no LoRA configuration.")
     version = experiment["dataset_version"]
