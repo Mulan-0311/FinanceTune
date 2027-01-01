@@ -37,16 +37,30 @@ def render() -> None:
 
     ui.metric_cards(
         [
-            {"label": "Datasets", "value": len(datasets), "help": "Uploaded and sample datasets"},
-            {"label": "Experiments", "value": len(experiments), "help": "Configured LoRA runs"},
+            {
+                "label": "Datasets",
+                "value": len(datasets),
+                "help": "Uploaded and sample datasets",
+            },
+            {
+                "label": "Experiments",
+                "value": len(experiments),
+                "help": "Configured LoRA runs",
+            },
             {
                 "label": "Latest training",
                 "value": (latest_job["display_status"] if latest_job else "No import"),
-                "help": ui.fmt_time(latest_job["imported_at"]) if latest_job else "No training results imported",
+                "help": (
+                    ui.fmt_time(latest_job["imported_at"])
+                    if latest_job
+                    else "No training results imported"
+                ),
             },
             {
                 "label": "Latest macro F1 (fine-tuned)",
-                "value": f"{latest_eval['metrics']['macro_f1']:.3f}" if latest_eval else "—",
+                "value": (
+                    f"{latest_eval['metrics']['macro_f1']:.3f}" if latest_eval else "—"
+                ),
                 "help": "Only measured values are shown",
             },
         ]
@@ -55,9 +69,14 @@ def render() -> None:
     left, right = st.columns([3, 2], gap="large")
 
     with left:
-        ui.section_title("Quick actions", "Start with the sample dataset if you have no CSV file yet.")
+        ui.section_title(
+            "Quick actions",
+            "Start with the sample dataset if you have no CSV file yet.",
+        )
         col1, col2, col3 = st.columns(3)
-        if col1.button("Upload or load a dataset", type="primary", use_container_width=True):
+        if col1.button(
+            "Upload or load a dataset", type="primary", use_container_width=True
+        ):
             st.session_state["nav"] = "Datasets"
             st.rerun()
         if col2.button("Create an experiment", use_container_width=True):
@@ -67,7 +86,9 @@ def render() -> None:
             st.session_state["nav"] = "Model Playground"
             st.rerun()
 
-        ui.section_title("With the latest experiment" if latest else "What the workflow looks like")
+        ui.section_title(
+            "With the latest experiment" if latest else "What the workflow looks like"
+        )
         if latest:
             st.markdown(
                 f"{ui.status_badge(latest['status'].replace('_', ' ').title(), latest['status'])}"
@@ -111,13 +132,18 @@ def render() -> None:
                     unsafe_allow_html=True,
                 )
         else:
-            ui.empty_state("No activity yet", "Upload a dataset or load the sample to start.")
+            ui.empty_state(
+                "No activity yet", "Upload a dataset or load the sample to start."
+            )
 
     with right:
         ui.section_title("Environment")
         status = runtime_status()
         if status["available"]:
-            ui.note("Local model runtime is installed. Inference and evaluation can run here.", "info")
+            ui.note(
+                "Local model runtime is installed. Inference and evaluation can run here.",
+                "info",
+            )
         else:
             ui.note(status["reason"], "warning")
 

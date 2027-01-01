@@ -69,13 +69,21 @@ def _status_panel(experiment: dict, job: dict | None) -> None:
 
 def _results(experiment: dict, job: dict) -> None:
     metrics = job.get("metrics", [])
-    ui.section_title("Loss and learning rate", "Values come only from the imported log file.")
+    ui.section_title(
+        "Loss and learning rate", "Values come only from the imported log file."
+    )
 
     if not metrics:
-        ui.empty_state("No metric rows", "The imported log did not contain loss values.")
+        ui.empty_state(
+            "No metric rows", "The imported log did not contain loss values."
+        )
     else:
         frame = pd.DataFrame(metrics).set_index("step")
-        loss_columns = [column for column in ("train_loss", "validation_loss") if frame[column].notna().any()]
+        loss_columns = [
+            column
+            for column in ("train_loss", "validation_loss")
+            if frame[column].notna().any()
+        ]
         if loss_columns:
             st.line_chart(frame[loss_columns], height=260)
         else:
@@ -115,21 +123,37 @@ def _results(experiment: dict, job: dict) -> None:
 
 
 def _import_form(experiment: dict) -> None:
-    ui.section_title("Import training results", "Log CSV, adapter zip and an optional metrics JSON.")
+    ui.section_title(
+        "Import training results", "Log CSV, adapter zip and an optional metrics JSON."
+    )
     with st.form(f"import_{experiment['id']}", clear_on_submit=False):
         col1, col2 = st.columns(2)
-        log_file = col1.file_uploader("Training log (.csv)", type=["csv"], key=f"log_{experiment['id']}")
+        log_file = col1.file_uploader(
+            "Training log (.csv)", type=["csv"], key=f"log_{experiment['id']}"
+        )
         adapter_file = col2.file_uploader(
-            "Adapter archive (.zip)", type=["zip"], key=f"adapter_{experiment['id']}",
+            "Adapter archive (.zip)",
+            type=["zip"],
+            key=f"adapter_{experiment['id']}",
             help="Must contain adapter_config.json and adapter_model.safetensors or .bin.",
         )
         metrics_file = st.file_uploader(
-            "Metrics report (.json, optional)", type=["json"], key=f"metrics_{experiment['id']}"
+            "Metrics report (.json, optional)",
+            type=["json"],
+            key=f"metrics_{experiment['id']}",
         )
         col1, col2 = st.columns(2)
-        environment = col1.selectbox("Environment", ["Google Colab", "Local GPU", "Other"], index=0)
-        status = col2.selectbox("Run status", ["completed", "failed", "unknown"], index=0)
-        notes = st.text_area("Notes", max_chars=2000, placeholder="Example: 2 epochs, T4 GPU, loss plateaued at step 120.")
+        environment = col1.selectbox(
+            "Environment", ["Google Colab", "Local GPU", "Other"], index=0
+        )
+        status = col2.selectbox(
+            "Run status", ["completed", "failed", "unknown"], index=0
+        )
+        notes = st.text_area(
+            "Notes",
+            max_chars=2000,
+            placeholder="Example: 2 epochs, T4 GPU, loss plateaued at step 120.",
+        )
         submitted = st.form_submit_button("Import results", type="primary")
 
     if submitted:
@@ -140,8 +164,16 @@ def _import_form(experiment: dict) -> None:
             job = training_service.import_results(
                 experiment["id"],
                 log_file=(log_file.name, log_file.getvalue()) if log_file else None,
-                adapter_file=(adapter_file.name, adapter_file.getvalue()) if adapter_file else None,
-                metrics_file=(metrics_file.name, metrics_file.getvalue()) if metrics_file else None,
+                adapter_file=(
+                    (adapter_file.name, adapter_file.getvalue())
+                    if adapter_file
+                    else None
+                ),
+                metrics_file=(
+                    (metrics_file.name, metrics_file.getvalue())
+                    if metrics_file
+                    else None
+                ),
                 environment=environment,
                 status=status,
                 notes=notes,

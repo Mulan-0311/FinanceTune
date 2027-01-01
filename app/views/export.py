@@ -29,14 +29,26 @@ def render() -> None:
 
     ui.metric_cards(
         [
-            {"label": "Adapter", "value": f"{adapter['checksum'][:10]}", "help": "SHA-256 prefix of the uploaded zip"},
-            {"label": "Base model", "value": experiment["model"]["name"], "help": experiment["model_id"]},
+            {
+                "label": "Adapter",
+                "value": f"{adapter['checksum'][:10]}",
+                "help": "SHA-256 prefix of the uploaded zip",
+            },
+            {
+                "label": "Base model",
+                "value": experiment["model"]["name"],
+                "help": experiment["model_id"],
+            },
             {
                 "label": "LoRA",
                 "value": f"r{experiment['lora']['rank']} · α{experiment['lora']['alpha']}",
                 "help": experiment["lora"]["mode"].upper(),
             },
-            {"label": "Imported", "value": ui.fmt_time(adapter["created_at"]).split(",")[0], "help": ui.fmt_time(adapter["created_at"])},
+            {
+                "label": "Imported",
+                "value": ui.fmt_time(adapter["created_at"]).split(",")[0],
+                "help": ui.fmt_time(adapter["created_at"]),
+            },
         ]
     )
 
@@ -44,7 +56,11 @@ def render() -> None:
     st.dataframe(
         pd.DataFrame(
             [
-                {"file": item["artifact_type"], "checksum": item["checksum"], "path": item["artifact_path"]}
+                {
+                    "file": item["artifact_type"],
+                    "checksum": item["checksum"],
+                    "path": item["artifact_path"],
+                }
                 for item in experiment["artifacts"]
             ]
         ),
@@ -64,12 +80,16 @@ def render() -> None:
                 mime="application/zip",
                 type="primary",
             )
-            st.caption("The package holds the config, the frozen splits, the scripts and the notebook.")
+            st.caption(
+                "The package holds the config, the frozen splits, the scripts and the notebook."
+            )
         except experiment_service.ExperimentError as exc:
             st.error(str(exc))
 
     ui.section_title("Reload the adapter")
-    st.markdown("Use the same base model and the PEFT library. The adapter is a separate artifact.")
+    st.markdown(
+        "Use the same base model and the PEFT library. The adapter is a separate artifact."
+    )
     ui.code_block(
         "from transformers import AutoModelForCausalLM, AutoTokenizer\n"
         "from peft import PeftModel\n\n"

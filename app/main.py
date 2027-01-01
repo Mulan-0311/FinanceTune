@@ -15,8 +15,15 @@ if str(ROOT) not in sys.path:
 import streamlit as st
 
 from app.components import ui
-from app.views import (dashboard, datasets, evaluation, experiments, export,
-                       playground, training)
+from app.views import (
+    dashboard,
+    datasets,
+    evaluation,
+    experiments,
+    export,
+    playground,
+    training,
+)
 from src.db import init_db
 from src.utils.config import ensure_dirs
 
@@ -42,7 +49,9 @@ def main() -> None:
     ensure_dirs()
     ui.inject_css()
     ui.sidebar_brand()
-    page = st.sidebar.radio("Navigation", list(PAGES), key="nav", label_visibility="collapsed")
+    page = st.sidebar.radio(
+        "Navigation", list(PAGES), key="nav", label_visibility="collapsed"
+    )
     st.sidebar.markdown(
         '<div style="font-size:11px;color:#94A3B8;padding:10px 12px;">'
         "Settings · planned</div>",

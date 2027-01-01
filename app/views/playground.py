@@ -51,22 +51,37 @@ def render() -> None:
             else:
                 ui.metric_cards(
                     [
-                        {"label": "Predicted sentiment", "value": result["label"].title(), "help": "Model output"},
+                        {
+                            "label": "Predicted sentiment",
+                            "value": result["label"].title(),
+                            "help": "Model output",
+                        },
                         {
                             "label": "Confidence (first token)",
-                            "value": f"{max(result['scores'].values()):.2f}" if result["scores"] else "—",
+                            "value": (
+                                f"{max(result['scores'].values()):.2f}"
+                                if result["scores"]
+                                else "—"
+                            ),
                             "help": "Only when the model gives scores",
                         },
                         {
                             "label": "Adapter",
-                            "value": "Applied" if result["model"]["adapter_version"] else "None",
+                            "value": (
+                                "Applied"
+                                if result["model"]["adapter_version"]
+                                else "None"
+                            ),
                             "help": result["model"]["adapter_version"] or "Base model",
                         },
                     ]
                 )
                 if result["scores"]:
                     st.dataframe(
-                        [{"label": key, "score": value} for key, value in result["scores"].items()],
+                        [
+                            {"label": key, "score": value}
+                            for key, value in result["scores"].items()
+                        ],
                         hide_index=True,
                         use_container_width=True,
                     )
@@ -88,7 +103,7 @@ def render() -> None:
             "python training/evaluate_model.py --config training_config.yaml \\\n"
             "    --model lora --adapter outputs/adapter\n\n"
             "# or start the API with the ML extras installed and call:\n"
-            'curl -X POST http://localhost:8000/predict \\\n'
+            "curl -X POST http://localhost:8000/predict \\\n"
             '  -H "Content-Type: application/json" \\\n'
             f'  -d \'{{"experiment_id": "{experiment["id"]}", "text": "Revenue fell 4%."}}\''
         )

@@ -8,8 +8,13 @@ import streamlit as st
 from app.components import ui
 from src.data import loader
 from src.services import datasets as dataset_service
-from src.utils.config import (DEFAULT_SPLIT, LABELS, MAX_UPLOAD_BYTES,
-                              SAMPLE_DATASET_INFO, SAMPLE_DATASET_PATH)
+from src.utils.config import (
+    DEFAULT_SPLIT,
+    LABELS,
+    MAX_UPLOAD_BYTES,
+    SAMPLE_DATASET_INFO,
+    SAMPLE_DATASET_PATH,
+)
 
 
 def render() -> None:
@@ -20,7 +25,9 @@ def render() -> None:
         f"Upload limit: {MAX_UPLOAD_BYTES // (1024 * 1024)} MB · CSV only",
     )
 
-    tab_add, tab_library, tab_prep = st.tabs(["Add dataset", "Library and preview", "Preprocess and split"])
+    tab_add, tab_library, tab_prep = st.tabs(
+        ["Add dataset", "Library and preview", "Preprocess and split"]
+    )
 
     with tab_add:
         _add_dataset()
@@ -31,7 +38,10 @@ def render() -> None:
 
 
 def _add_dataset() -> None:
-    ui.section_title("Sample dataset", "Real data from the Financial PhraseBank 75% agreement subset.")
+    ui.section_title(
+        "Sample dataset",
+        "Real data from the Financial PhraseBank 75% agreement subset.",
+    )
     st.caption(
         f"{SAMPLE_DATASET_INFO['name']} · {SAMPLE_DATASET_INFO['rows']} rows · "
         f"license {SAMPLE_DATASET_INFO['license']} (non-commercial). Verify the license before reuse."
@@ -49,7 +59,9 @@ def _add_dataset() -> None:
             st.session_state["preview_version_id"] = result["version"]["id"]
 
     st.divider()
-    ui.section_title("Upload a CSV", "The file must contain one text column and one label column.")
+    ui.section_title(
+        "Upload a CSV", "The file must contain one text column and one label column."
+    )
 
     uploaded = st.file_uploader("CSV file", type=["csv"], key="dataset_upload")
     if not uploaded:
@@ -74,11 +86,25 @@ def _add_dataset() -> None:
     st.caption(f"Detected encoding: {encoding} · {len(columns)} columns")
     col1, col2 = st.columns(2)
     text_column = col1.selectbox("Text column", columns, index=0)
-    default_label = next((column for column in columns if column.lower() in ("label", "sentiment", "target")), columns[-1])
-    label_column = col2.selectbox("Label column", columns, index=columns.index(default_label))
+    default_label = next(
+        (
+            column
+            for column in columns
+            if column.lower() in ("label", "sentiment", "target")
+        ),
+        columns[-1],
+    )
+    label_column = col2.selectbox(
+        "Label column", columns, index=columns.index(default_label)
+    )
 
     try:
-        probe = dataset_service.inspect_csv(data, filename=uploaded.name, text_column=text_column, label_column=label_column)
+        probe = dataset_service.inspect_csv(
+            data,
+            filename=uploaded.name,
+            text_column=text_column,
+            label_column=label_column,
+        )
     except loader.DatasetError as exc:
         st.error(str(exc))
         return
@@ -89,7 +115,11 @@ def _add_dataset() -> None:
         st.warning("Some label values are new. Map each value to a sentiment label.")
         suggestion = probe.get("label_mapping_suggestion", {})
         for value in list(unmapped)[:12]:
-            default_index = LABELS.index(suggestion.get(value, "neutral")) if suggestion.get(value) in LABELS else 1
+            default_index = (
+                LABELS.index(suggestion.get(value, "neutral"))
+                if suggestion.get(value) in LABELS
+                else 1
+            )
             choice = st.selectbox(
                 f"Map label value '{value}' ({unmapped[value]} rows)",
                 LABELS,
@@ -139,7 +169,10 @@ def _add_dataset() -> None:
 
 def _render_report(report: dict) -> None:
     if report["errors"]:
-        st.error("Validation errors:\n\n" + "\n".join(f"- {item}" for item in report["errors"]))
+        st.error(
+            "Validation errors:\n\n"
+            + "\n".join(f"- {item}" for item in report["errors"])
+        )
     for warning in report["warnings"]:
         st.warning(warning)
     if report.get("valid"):
@@ -213,17 +246,27 @@ def _library() -> None:
     report = version["schema"]
     ui.metric_cards(
         [
-            {"label": "Rows", "value": version["row_count"], "help": f"Dataset version {version['version']}"},
+            {
+                "label": "Rows",
+                "value": version["row_count"],
+                "help": f"Dataset version {version['version']}",
+            },
             {
                 "label": "Split",
                 "value": "Ready" if version.get("split") else "Not created",
                 "help": ui.fmt_time(version["created_at"]),
             },
-            {"label": "Checksum", "value": (version["checksum"] or "")[:12], "help": "SHA-256 prefix"},
+            {
+                "label": "Checksum",
+                "value": (version["checksum"] or "")[:12],
+                "help": "SHA-256 prefix",
+            },
             {
                 "label": "Classes",
                 "value": sum(1 for value in report.get("labels", {}).values() if value),
-                "help": ", ".join(label for label, count in report.get("labels", {}).items() if count),
+                "help": ", ".join(
+                    label for label, count in report.get("labels", {}).items() if count
+                ),
             },
         ]
     )
@@ -239,7 +282,11 @@ def _library() -> None:
         )
         st.dataframe(table, hide_index=True, use_container_width=True)
     try:
-        st.dataframe(pd.DataFrame(dataset_service.preview_version(version["id"], 20)), hide_index=True, use_container_width=True)
+        st.dataframe(
+            pd.DataFrame(dataset_service.preview_version(version["id"], 20)),
+            hide_index=True,
+            use_container_width=True,
+        )
     except dataset_service.DatasetServiceError as exc:
         st.info(str(exc))
 
@@ -265,7 +312,9 @@ def _preprocess() -> None:
     mapping = {}
     for dataset in datasets:
         for version in dataset["versions"]:
-            mapping[f"{dataset['name']} · v{version['version']} ({version['row_count']} rows)"] = version
+            mapping[
+                f"{dataset['name']} · v{version['version']} ({version['row_count']} rows)"
+            ] = version
     choice = st.selectbox("Source version", list(mapping), key="prep_version")
     version = mapping[choice]
     columns = version["schema"].get("columns") or ["text", "label"]
@@ -275,29 +324,45 @@ def _preprocess() -> None:
         text_default = columns.index("sentence")
     label_default = columns.index("label") if "label" in columns else len(columns) - 1
     col1, col2 = st.columns(2)
-    text_column = col1.selectbox("Text column", columns, index=text_default, key="prep_text")
-    label_column = col2.selectbox("Label column", columns, index=label_default, key="prep_label")
+    text_column = col1.selectbox(
+        "Text column", columns, index=text_default, key="prep_text"
+    )
+    label_column = col2.selectbox(
+        "Label column", columns, index=label_default, key="prep_label"
+    )
 
     st.markdown("**Cleaning**")
     col1, col2 = st.columns(2)
-    drop_duplicates = col1.checkbox("Remove exact duplicates (text and label)", value=True)
+    drop_duplicates = col1.checkbox(
+        "Remove exact duplicates (text and label)", value=True
+    )
     normalize_whitespace = col2.checkbox(
-        "Collapse repeated whitespace", value=False, help="Word order and meaning do not change."
+        "Collapse repeated whitespace",
+        value=False,
+        help="Word order and meaning do not change.",
     )
 
     st.markdown("**Split**")
     col1, col2, col3, col4 = st.columns(4)
     train = col1.number_input("Train", 0.1, 0.95, DEFAULT_SPLIT["train"], 0.05)
-    validation = col2.number_input("Validation", 0.01, 0.5, DEFAULT_SPLIT["validation"], 0.01)
+    validation = col2.number_input(
+        "Validation", 0.01, 0.5, DEFAULT_SPLIT["validation"], 0.01
+    )
     test = col3.number_input("Test", 0.01, 0.5, DEFAULT_SPLIT["test"], 0.01)
-    seed = col4.number_input("Random seed", 0, 2**31 - 1, DEFAULT_SPLIT["seed"], 1, format="%d")
+    seed = col4.number_input(
+        "Random seed", 0, 2**31 - 1, DEFAULT_SPLIT["seed"], 1, format="%d"
+    )
     st.caption(
         "The test split is created once. Do not use it for training, hyperparameter choice or prompt tuning."
     )
     if abs(train + validation + test - 1.0) > 1e-6:
         st.warning("The three proportions must add up to 1.0.")
 
-    if st.button("Create split", type="primary", disabled=abs(train + validation + test - 1.0) > 1e-6):
+    if st.button(
+        "Create split",
+        type="primary",
+        disabled=abs(train + validation + test - 1.0) > 1e-6,
+    ):
         try:
             new_version = dataset_service.preprocess_version(
                 version["id"],
@@ -320,9 +385,21 @@ def _preprocess() -> None:
             split = new_version["split"]
             ui.metric_cards(
                 [
-                    {"label": "Train", "value": split["counts"]["train"], "help": "Used for training"},
-                    {"label": "Validation", "value": split["counts"]["validation"], "help": "Used for tuning"},
-                    {"label": "Test", "value": split["counts"]["test"], "help": "Held out for final metrics"},
+                    {
+                        "label": "Train",
+                        "value": split["counts"]["train"],
+                        "help": "Used for training",
+                    },
+                    {
+                        "label": "Validation",
+                        "value": split["counts"]["validation"],
+                        "help": "Used for tuning",
+                    },
+                    {
+                        "label": "Test",
+                        "value": split["counts"]["test"],
+                        "help": "Held out for final metrics",
+                    },
                     {
                         "label": "Test checksum",
                         "value": split["test_checksum"][:10],
@@ -330,7 +407,9 @@ def _preprocess() -> None:
                     },
                 ]
             )
-            distribution = pd.DataFrame(split["label_distribution"]).fillna(0).astype(int)
+            distribution = (
+                pd.DataFrame(split["label_distribution"]).fillna(0).astype(int)
+            )
             st.caption("Label distribution per split")
             st.dataframe(distribution, use_container_width=True)
             for warning in split.get("warnings", []):

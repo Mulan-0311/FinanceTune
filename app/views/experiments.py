@@ -45,9 +45,16 @@ def _create() -> None:
     default = st.session_state.get("experiment_dataset_version")
     keys = list(labels)
     default_index = next(
-        (index for index, key in enumerate(keys) if default and labels[key]["id"] == default), 0
+        (
+            index
+            for index, key in enumerate(keys)
+            if default and labels[key]["id"] == default
+        ),
+        0,
     )
-    choice = st.selectbox("Dataset version", keys, index=default_index, key="exp_version")
+    choice = st.selectbox(
+        "Dataset version", keys, index=default_index, key="exp_version"
+    )
     version = labels[choice]
     split = version["split"]
     st.caption(
@@ -56,7 +63,9 @@ def _create() -> None:
         f"test checksum {split['test_checksum'][:16]}"
     )
 
-    model_names = {f"{model['name']} · {model['parameters']}": model for model in MODEL_REGISTRY}
+    model_names = {
+        f"{model['name']} · {model['parameters']}": model for model in MODEL_REGISTRY
+    }
     model_choice = st.selectbox("Base model", list(model_names), key="exp_model")
     model = model_names[model_choice]
     st.markdown(
@@ -70,28 +79,44 @@ def _create() -> None:
     st.markdown("**LoRA settings**")
     col1, col2, col3, col4 = st.columns(4)
     mode = col1.selectbox(
-        "Mode", ["lora", "qlora"], help="QLoRA loads the base model in 4-bit form and needs a CUDA GPU."
+        "Mode",
+        ["lora", "qlora"],
+        help="QLoRA loads the base model in 4-bit form and needs a CUDA GPU.",
     )
     rank = col1.number_input("Rank (r)", 1, 256, LORA_DEFAULTS["rank"], 1)
     alpha = col2.number_input("Alpha", 1, 512, LORA_DEFAULTS["alpha"], 1)
-    dropout = col2.number_input("Dropout", 0.0, 0.9, LORA_DEFAULTS["dropout"], 0.01, format="%.2f")
+    dropout = col2.number_input(
+        "Dropout", 0.0, 0.9, LORA_DEFAULTS["dropout"], 0.01, format="%.2f"
+    )
     learning_rate = col3.number_input(
         "Learning rate", 1e-6, 1e-2, LORA_DEFAULTS["learning_rate"], 1e-5, format="%.5f"
     )
     epochs = col3.number_input("Epochs", 1, 20, LORA_DEFAULTS["epochs"], 1)
     batch_size = col4.number_input("Batch size", 1, 64, LORA_DEFAULTS["batch_size"], 1)
-    grad_accum = col4.number_input("Grad accumulation", 1, 64, LORA_DEFAULTS["gradient_accumulation"], 1)
+    grad_accum = col4.number_input(
+        "Grad accumulation", 1, 64, LORA_DEFAULTS["gradient_accumulation"], 1
+    )
 
     col1, col2, col3 = st.columns(3)
-    max_seq = col1.number_input("Max sequence length", 64, 2048, LORA_DEFAULTS["max_sequence_length"], 16)
-    seed = col2.number_input("Random seed", 0, 2**31 - 1, LORA_DEFAULTS["seed"], 1, format="%d")
-    modules = col3.multiselect("Target modules", model["target_modules"], default=model["target_modules"])
+    max_seq = col1.number_input(
+        "Max sequence length", 64, 2048, LORA_DEFAULTS["max_sequence_length"], 16
+    )
+    seed = col2.number_input(
+        "Random seed", 0, 2**31 - 1, LORA_DEFAULTS["seed"], 1, format="%d"
+    )
+    modules = col3.multiselect(
+        "Target modules", model["target_modules"], default=model["target_modules"]
+    )
 
     warnings = []
     if alpha < rank:
-        warnings.append("Alpha is smaller than the rank. This usually reduces the update size.")
+        warnings.append(
+            "Alpha is smaller than the rank. This usually reduces the update size."
+        )
     if mode == "qlora":
-        warnings.append("QLoRA needs a CUDA GPU with bitsandbytes. CPU-only environments must use LoRA.")
+        warnings.append(
+            "QLoRA needs a CUDA GPU with bitsandbytes. CPU-only environments must use LoRA."
+        )
     for warning in warnings:
         st.caption(f"⚠ {warning}")
 
@@ -135,7 +160,9 @@ def _create() -> None:
 
 
 def _manage() -> None:
-    experiment = ui.experiment_picker("experiments_picker", "Create an experiment first.")
+    experiment = ui.experiment_picker(
+        "experiments_picker", "Create an experiment first."
+    )
     if not experiment:
         return
 
@@ -146,8 +173,16 @@ def _manage() -> None:
     )
     ui.metric_cards(
         [
-            {"label": "Dataset", "value": experiment["dataset_name"], "help": f"Version {experiment['dataset_version']['version']}"},
-            {"label": "Base model", "value": experiment["model"]["name"], "help": experiment["model_id"]},
+            {
+                "label": "Dataset",
+                "value": experiment["dataset_name"],
+                "help": f"Version {experiment['dataset_version']['version']}",
+            },
+            {
+                "label": "Base model",
+                "value": experiment["model"]["name"],
+                "help": experiment["model_id"],
+            },
             {
                 "label": "LoRA",
                 "value": f"r{experiment['lora']['rank']} · α{experiment['lora']['alpha']}",
@@ -164,7 +199,9 @@ def _manage() -> None:
     config = experiment_service.training_config(experiment)
     col1, col2 = st.columns([3, 2], gap="large")
     with col1:
-        ui.section_title("Configuration snapshot", "Every experiment stores these settings.")
+        ui.section_title(
+            "Configuration snapshot", "Every experiment stores these settings."
+        )
         st.code(yaml.safe_dump(config, sort_keys=False), language="yaml")
     with col2:
         ui.section_title("Export")

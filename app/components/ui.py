@@ -191,7 +191,11 @@ def page_header(title: str, subtitle: str, meta: str = "") -> None:
 def section_title(title: str, help_text: str = "") -> None:
     st.markdown(
         f'<div class="ft-section-title">{html.escape(title)}</div>'
-        + (f'<p class="ft-section-help">{html.escape(help_text)}</p>' if help_text else ""),
+        + (
+            f'<p class="ft-section-help">{html.escape(help_text)}</p>'
+            if help_text
+            else ""
+        ),
         unsafe_allow_html=True,
     )
 
@@ -200,14 +204,14 @@ def metric_cards(items: list[dict]) -> None:
     """items: [{label, value, help}]"""
     cells = []
     for item in items:
-        cells.append(
-            f"""<div class="ft-metric">
+        cells.append(f"""<div class="ft-metric">
               <div class="ft-metric-label">{html.escape(str(item.get('label','')))}</div>
               <div class="ft-metric-value">{html.escape(str(item.get('value','—')))}</div>
               <div class="ft-metric-help">{html.escape(str(item.get('help','')))}</div>
-            </div>"""
-        )
-    st.markdown(f'<div class="ft-metric-grid">{"".join(cells)}</div>', unsafe_allow_html=True)
+            </div>""")
+    st.markdown(
+        f'<div class="ft-metric-grid">{"".join(cells)}</div>', unsafe_allow_html=True
+    )
 
 
 _BADGE_CLASS = {
@@ -253,20 +257,28 @@ def empty_state(title: str, text: str) -> None:
 
 
 def note(text: str, tone: str = "info") -> None:
-    st.markdown(f'<div class="ft-note ft-note--{tone}">{html.escape(text)}</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="ft-note ft-note--{tone}">{html.escape(text)}</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def code_block(text: str) -> None:
-    st.markdown(f'<div class="ft-code">{html.escape(text)}</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="ft-code">{html.escape(text)}</div>', unsafe_allow_html=True
+    )
 
 
-def experiment_picker(key: str, empty_text: str = "Create an experiment first.") -> dict | None:
+def experiment_picker(
+    key: str, empty_text: str = "Create an experiment first."
+) -> dict | None:
     experiments = experiment_service.list_experiments()
     if not experiments:
         empty_state("No experiments yet", empty_text)
         return None
     labels = {
-        f"{item['id']} · {item['model']['name']} · {item['dataset_name']}": item for item in experiments
+        f"{item['id']} · {item['model']['name']} · {item['dataset_name']}": item
+        for item in experiments
     }
     choice = st.selectbox("Experiment", list(labels), key=key)
     return labels[choice]
@@ -291,4 +303,7 @@ def pct(value: float | None) -> str:
 
 
 def experiment_status(experiment: dict) -> str:
-    return status_badge(experiment.get("status", "configured").replace("_", " ").title(), experiment.get("status"))
+    return status_badge(
+        experiment.get("status", "configured").replace("_", " ").title(),
+        experiment.get("status"),
+    )

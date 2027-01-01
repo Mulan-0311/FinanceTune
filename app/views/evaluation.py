@@ -18,7 +18,9 @@ def render() -> None:
         "with the same prompt and decoding settings.",
         "Metrics are computed only from imported predictions",
     )
-    experiment = ui.experiment_picker("evaluation_picker", "Create an experiment first.")
+    experiment = ui.experiment_picker(
+        "evaluation_picker", "Create an experiment first."
+    )
     if not experiment:
         return
 
@@ -29,8 +31,16 @@ def render() -> None:
     split = version["split"]
     ui.metric_cards(
         [
-            {"label": "Test rows", "value": split["counts"]["test"], "help": "Held out"},
-            {"label": "Test checksum", "value": split["test_checksum"][:10], "help": "Frozen split"},
+            {
+                "label": "Test rows",
+                "value": split["counts"]["test"],
+                "help": "Held out",
+            },
+            {
+                "label": "Test checksum",
+                "value": split["test_checksum"][:10],
+                "help": "Frozen split",
+            },
             {"label": "Split seed", "value": split["seed"], "help": split["split_id"]},
             {
                 "label": "Adapter",
@@ -40,7 +50,9 @@ def render() -> None:
         ]
     )
 
-    tab_import, tab_results, tab_compare = st.tabs(["Import predictions", "Results", "Comparison"])
+    tab_import, tab_results, tab_compare = st.tabs(
+        ["Import predictions", "Results", "Comparison"]
+    )
     with tab_import:
         _import(experiment)
     with tab_results:
@@ -63,7 +75,14 @@ def _import(experiment: dict) -> None:
         "Fine-tuned file: outputs/test_predictions.jsonl"
     )
     with st.form(f"eval_import_{experiment['id']}"):
-        kind = st.radio("Model", ["base", "lora"], horizontal=True, format_func=lambda value: "Base model" if value == "base" else "Fine-tuned adapter")
+        kind = st.radio(
+            "Model",
+            ["base", "lora"],
+            horizontal=True,
+            format_func=lambda value: (
+                "Base model" if value == "base" else "Fine-tuned adapter"
+            ),
+        )
         file = st.file_uploader("Predictions (.csv or .jsonl)", type=["csv", "jsonl"])
         model_version = st.text_input("Model version label (optional)", max_chars=200)
         submitted = st.form_submit_button("Import predictions", type="primary")
@@ -116,16 +135,35 @@ def _results(experiment: dict) -> None:
         evaluation = latest[kind]
         st.markdown(f"### {label}")
         if not evaluation:
-            ui.empty_state(f"No {label.lower()} evaluation", "Import its prediction file in the first tab.")
+            ui.empty_state(
+                f"No {label.lower()} evaluation",
+                "Import its prediction file in the first tab.",
+            )
             continue
         metrics = evaluation["metrics"]
         provenance = metrics.get("provenance", {})
         ui.metric_cards(
             [
-                {"label": "Macro F1", "value": f"{metrics['macro_f1']:.3f}", "help": "Unweighted mean"},
-                {"label": "Accuracy", "value": f"{metrics['accuracy']:.3f}", "help": f"{metrics['rows']} test rows"},
-                {"label": "Macro precision", "value": f"{metrics['macro_precision']:.3f}", "help": "Per-class mean"},
-                {"label": "Macro recall", "value": f"{metrics['macro_recall']:.3f}", "help": "Per-class mean"},
+                {
+                    "label": "Macro F1",
+                    "value": f"{metrics['macro_f1']:.3f}",
+                    "help": "Unweighted mean",
+                },
+                {
+                    "label": "Accuracy",
+                    "value": f"{metrics['accuracy']:.3f}",
+                    "help": f"{metrics['rows']} test rows",
+                },
+                {
+                    "label": "Macro precision",
+                    "value": f"{metrics['macro_precision']:.3f}",
+                    "help": "Per-class mean",
+                },
+                {
+                    "label": "Macro recall",
+                    "value": f"{metrics['macro_recall']:.3f}",
+                    "help": "Per-class mean",
+                },
             ]
         )
         col1, col2 = st.columns(2, gap="large")
@@ -144,7 +182,11 @@ def _results(experiment: dict) -> None:
             st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
         with col2:
             st.caption("Confusion matrix (rows = true label)")
-            st.dataframe(pd.DataFrame(metrics["confusion_rows"]), hide_index=True, use_container_width=True)
+            st.dataframe(
+                pd.DataFrame(metrics["confusion_rows"]),
+                hide_index=True,
+                use_container_width=True,
+            )
 
         st.caption(
             f"Model version: {evaluation['model_version']} · evaluated {ui.fmt_time(evaluation['created_at'])} · "
@@ -152,7 +194,11 @@ def _results(experiment: dict) -> None:
         )
         with st.expander(f"Sample errors ({metrics.get('error_count', 0)})"):
             if metrics.get("errors"):
-                st.dataframe(pd.DataFrame(metrics["errors"])[["text", "gold", "pred"]], hide_index=True, use_container_width=True)
+                st.dataframe(
+                    pd.DataFrame(metrics["errors"])[["text", "gold", "pred"]],
+                    hide_index=True,
+                    use_container_width=True,
+                )
             else:
                 st.markdown("No misclassified rows on this test set.")
         with st.expander("Prompt, decoding and provenance"):
@@ -175,7 +221,8 @@ def _comparison(experiment: dict) -> None:
 
     if not comparison.get("ready"):
         missing = " and ".join(
-            "base-model" if kind == "base" else "fine-tuned" for kind in comparison["missing"]
+            "base-model" if kind == "base" else "fine-tuned"
+            for kind in comparison["missing"]
         )
         ui.empty_state(
             "Comparison not ready",
@@ -189,7 +236,9 @@ def _comparison(experiment: dict) -> None:
         "mixed": "Mixed result",
         "no_change": "No measured change",
     }[comparison["direction"]]
-    st.markdown(ui.badge_html(direction_label, comparison["direction"]), unsafe_allow_html=True)
+    st.markdown(
+        ui.badge_html(direction_label, comparison["direction"]), unsafe_allow_html=True
+    )
     st.caption(
         "This statement is limited to this test split and these decoding settings. "
         "It is not a general performance claim."
@@ -229,10 +278,18 @@ def _comparison(experiment: dict) -> None:
     col1, col2 = st.columns(2, gap="large")
     with col1:
         st.caption("Base model confusion matrix")
-        st.dataframe(pd.DataFrame(base["confusion_rows"]), hide_index=True, use_container_width=True)
+        st.dataframe(
+            pd.DataFrame(base["confusion_rows"]),
+            hide_index=True,
+            use_container_width=True,
+        )
     with col2:
         st.caption("Fine-tuned confusion matrix")
-        st.dataframe(pd.DataFrame(tuned["confusion_rows"]), hide_index=True, use_container_width=True)
+        st.dataframe(
+            pd.DataFrame(tuned["confusion_rows"]),
+            hide_index=True,
+            use_container_width=True,
+        )
 
     provenance = comparison["provenance"]
     ui.note(
@@ -240,7 +297,11 @@ def _comparison(experiment: dict) -> None:
         f"{provenance['test_checksum'][:16]}. Prompt identical: "
         f"{'yes' if provenance['prompt_identical'] else 'no'}. Decoding identical: "
         f"{'yes' if provenance['decoding_identical'] else 'no'}.",
-        "info" if provenance["prompt_identical"] and provenance["decoding_identical"] else "warning",
+        (
+            "info"
+            if provenance["prompt_identical"] and provenance["decoding_identical"]
+            else "warning"
+        ),
     )
     if not (provenance["prompt_identical"] and provenance["decoding_identical"]):
         st.error("The comparison is not fair: the prompt or decoding settings differ.")
