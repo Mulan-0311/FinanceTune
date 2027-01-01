@@ -403,6 +403,7 @@ def _package_readme(experiment: dict, config: dict) -> str:
 
 
 def mark_status(experiment_id: str, status: str) -> None:
+    """Update the status of an experiment."""
     with transaction() as conn:
         conn.execute(
             "UPDATE experiments SET status=?, updated_at=? WHERE id=?",
