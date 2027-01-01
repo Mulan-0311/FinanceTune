@@ -28,10 +28,12 @@ class RuntimeUnavailable(RuntimeError):
 
 
 def _has(module: str) -> bool:
+    """Check if a Python module is available."""
     return importlib.util.find_spec(module) is not None
 
 
 def runtime_status() -> dict:
+    """Return the status of the ML runtime dependencies."""
     required = {"torch": "torch", "transformers": "transformers", "peft": "peft"}
     missing = [package for module, package in required.items() if not _has(module)]
     if missing:
