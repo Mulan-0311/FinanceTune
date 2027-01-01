@@ -246,7 +246,7 @@ def preprocess_version(
     test: float = DEFAULT_SPLIT["test"],
     seed: int = DEFAULT_SPLIT["seed"],
 ) -> dict:
-    """Create a new, reproducible dataset version with train/validation/test files."""
+    """Create a new, reproducible dataset version with train/validation/test splits."""
     ensure_dirs()
     source_version = get_version(version_id)
     if not source_version:
