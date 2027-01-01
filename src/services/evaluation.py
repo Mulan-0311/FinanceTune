@@ -109,6 +109,7 @@ def import_predictions(
     decoding: dict | None = None,
     model_version: str | None = None,
 ) -> dict:
+    """Import and evaluate predictions against the frozen test split."""
     ensure_dirs()
     if model_kind not in ("base", "lora"):
         raise EvaluationError("Model kind must be 'base' or 'lora'.")
