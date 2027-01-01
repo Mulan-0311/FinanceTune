@@ -220,7 +220,7 @@ def predict(experiment: dict, text: str) -> dict:
 
 
 def evaluate_test_split(experiment: dict) -> list[dict]:
-    """Run the model over the frozen test split. Returns prediction rows."""
+    """Run the model over the frozen test split and return prediction rows."""
     from src.services import datasets as dataset_service
 
     version = experiment["dataset_version"]
