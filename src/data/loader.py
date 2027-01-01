@@ -53,6 +53,7 @@ def check_filename(filename: str) -> None:
 
 
 def check_size(data: bytes) -> None:
+    """Validate that the file size is within allowed limits."""
     if not data:
         raise DatasetError("The file is empty.")
     if len(data) > MAX_UPLOAD_BYTES:
