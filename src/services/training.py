@@ -279,3 +279,10 @@ def job_metrics_csv(job: dict) -> bytes:
     for metric in job.get("metrics", []):
         writer.writerow({key: metric.get(key) for key in LOG_COLUMNS})
     return buffer.getvalue().encode("utf-8")
+
+
+    def _validate_lora_config(self, config: dict) -> None:
+        """Validate LoRA configuration has all required keys."""
+        required = {"mode", "rank", "alpha", "dropout", "learning_rate", "epochs", "batch_size", "gradient_accumulation", "max_sequence_length", "seed", "target_modules"}
+        if not required.issubset(config.keys()):
+            raise ValueError("Missing required LoRA config keys")
