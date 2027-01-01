@@ -266,6 +266,7 @@ def get_evaluation(evaluation_id: str) -> dict | None:
 
 
 def list_evaluations(experiment_id: str) -> list[dict]:
+    """List all evaluations for an experiment."""
     rows = query(
         "SELECT id FROM evaluations WHERE experiment_id = ? ORDER BY created_at DESC",
         (experiment_id,),
