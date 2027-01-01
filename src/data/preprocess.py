@@ -138,7 +138,7 @@ def split_frame(
 
 
 def assign_ids(frame: pd.DataFrame, prefix: str, salt: str) -> pd.DataFrame:
-    """Give every row a stable id that does not change between runs."""
+    """Give every row a stable ID that does not change between runs."""
     ids = []
     for position, text in enumerate(frame["text"].astype(str)):
         digest = hashlib.sha256(
