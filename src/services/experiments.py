@@ -417,6 +417,7 @@ def model_catalogue() -> list[dict]:
 
 
 def download_paths(experiment: dict) -> dict:
+    """Generate and return paths for config, notebook, and package files."""
     written = write_config_files(experiment)
     notebook_path = written["yaml"].parent / f"{experiment['id']}.ipynb"
     notebook_path.write_bytes(notebook_bytes(experiment))
