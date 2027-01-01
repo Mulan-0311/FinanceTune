@@ -42,6 +42,7 @@ def checksum_file(path: str | Path) -> str:
 
 
 def check_filename(filename: str) -> None:
+    """Validate that the filename is safe and has an allowed extension."""
     name = (filename or "").strip()
     if not name:
         raise DatasetError("No file name was given.")
