@@ -262,3 +262,8 @@ and comparison.
 <div align="center">
   <img src="assets/screenshots/model-playground.png" alt="FinanceTune Model Playground" width="90%"/>
 </div>
+
+
+## API Documentation
+
+See [API docs](http://localhost:8000/docs) when running the backend server.
