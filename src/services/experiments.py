@@ -331,7 +331,7 @@ def notebook_bytes(experiment: dict) -> bytes:
 
 
 def package_bytes(experiment: dict) -> bytes:
-    """Zip with config, dataset splits, training scripts and instructions."""
+    """Create a zip package with config, dataset splits, training scripts and instructions."""
     from src.training.notebook import build_notebook
 
     config = training_config(experiment)
