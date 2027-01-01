@@ -160,6 +160,7 @@ def init_db() -> None:
 
 @contextmanager
 def transaction():
+    """Context manager for database transactions."""
     init_db()
     conn = connect()
     try:
