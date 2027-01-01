@@ -234,6 +234,7 @@ def get_experiment(experiment_id: str) -> dict | None:
 
 
 def list_experiments() -> list[dict]:
+    """List all experiments with their full details."""
     rows = query("SELECT id FROM experiments ORDER BY created_at DESC")
     return [item for item in (get_experiment(row["id"]) for row in rows) if item]
 
