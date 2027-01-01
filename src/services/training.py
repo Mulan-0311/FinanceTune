@@ -259,6 +259,7 @@ def import_results(
 
 
 def get_status(job_id: str) -> dict | None:
+    """Retrieve a training job with its metrics and display status."""
     row = query_one("SELECT * FROM training_jobs WHERE id = ?", (job_id,))
     if not row:
         return None
