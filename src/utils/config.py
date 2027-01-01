@@ -141,6 +141,7 @@ def model_entry(model_id: str) -> dict | None:
 
 
 def ensure_dirs() -> None:
+    """Ensure all required directories exist."""
     for path in (
         DATA_DIR,
         ARTIFACT_DIR,
