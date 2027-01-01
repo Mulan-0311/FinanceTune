@@ -79,6 +79,7 @@ def decode_csv(data: bytes) -> tuple[str, str]:
 
 
 def read_csv_bytes(data: bytes, nrows: int | None = None) -> tuple[pd.DataFrame, str]:
+    """Read CSV bytes into a DataFrame with the detected encoding."""
     text, encoding = decode_csv(data)
     try:
         frame = pd.read_csv(
