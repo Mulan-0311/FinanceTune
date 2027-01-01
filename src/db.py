@@ -159,7 +159,7 @@ def init_db() -> None:
 
 
 @contextmanager
-def transaction():
+def transaction() -> sqlite3.Connection:
     """Context manager for database transactions."""
     init_db()
     conn = connect()
