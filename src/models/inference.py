@@ -188,6 +188,7 @@ def _get_predictor(experiment: dict) -> SentimentPredictor:
 
 
 def predict(experiment: dict, text: str) -> dict:
+    """Run sentiment prediction for an experiment on input text."""
     clean = (text or "").strip()
     if not clean:
         raise InferenceError("Enter some text to classify.")
