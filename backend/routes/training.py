@@ -1,12 +1,12 @@
-"""Training status and result import endpoints."""
+
+
 
 from __future__ import annotations
-
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
-
 from src.services import experiments as experiment_service
 from src.services import training as training_service
 from src.utils.config import MAX_UPLOAD_BYTES
+"""Training status and result import endpoints."""
 
 router = APIRouter(prefix="/training", tags=["training"])
 
