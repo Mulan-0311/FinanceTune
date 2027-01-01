@@ -225,6 +225,7 @@ def list_processed_versions() -> list[dict]:
 
 
 def preview_version(version_id: str, limit: int = 20) -> list[dict]:
+    """Return a preview of the dataset version rows."""
     version = get_version(version_id)
     if not version or not version["file_path"]:
         raise DatasetServiceError("This dataset version has no file.")
