@@ -74,7 +74,7 @@ class SentimentPredictor:
 
     def __init__(
         self, base_model: str, adapter_dir: str | None = None, mode: str = "lora"
-    ):
+    ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
