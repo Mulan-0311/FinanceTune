@@ -442,6 +442,7 @@ def defaults_for(experiment: dict | None = None) -> dict:
 
 
 def prompt_and_decoding() -> dict:
+    """Return the default prompt template and decoding settings."""
     return {"template": PROMPT_TEMPLATE, "decoding": DECODING_DEFAULTS}
 
 
