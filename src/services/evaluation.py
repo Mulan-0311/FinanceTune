@@ -288,6 +288,7 @@ def latest_by_kind(experiment_id: str) -> dict:
 
 
 def compare(experiment_id: str) -> dict:
+    """Compare base vs fine-tuned model evaluations for an experiment."""
     experiment = experiment_service.get_experiment(experiment_id)
     if not experiment:
         raise EvaluationError("Experiment not found.")
