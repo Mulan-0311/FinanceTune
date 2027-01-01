@@ -130,6 +130,7 @@ _initialised = False
 
 
 def now_iso() -> str:
+    """Return current UTC time as ISO 8601 string without microseconds."""
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
