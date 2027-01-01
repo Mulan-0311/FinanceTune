@@ -322,7 +322,7 @@ def write_config_files(experiment: dict) -> dict:
 
 
 def notebook_bytes(experiment: dict) -> bytes:
-    """Build a self-contained Colab notebook for this experiment."""
+    """Build a self-contained Colab notebook for this experiment as bytes."""
     from src.training.notebook import build_notebook
 
     config = training_config(experiment)
