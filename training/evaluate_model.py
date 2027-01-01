@@ -11,9 +11,8 @@ import argparse
 import json
 from pathlib import Path
 
-import pandas as pd
-
 import ft_common as common
+import pandas as pd
 
 
 def main() -> None:

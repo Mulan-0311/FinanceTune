@@ -7,10 +7,12 @@ os.environ.setdefault("FINANCETUNE_DB", str(_TMP / "test.db"))
 os.environ.setdefault("FINANCETUNE_ARTIFACTS", str(_TMP / "artifacts"))
 
 
-import pytest
-import tempfile
 import os
+import tempfile
 from pathlib import Path
+
+import pytest
+
 
 @pytest.fixture
 def temp_db():

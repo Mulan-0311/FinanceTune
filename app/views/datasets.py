@@ -8,13 +8,8 @@ import streamlit as st
 from app.components import ui
 from src.data import loader
 from src.services import datasets as dataset_service
-from src.utils.config import (
-    DEFAULT_SPLIT,
-    LABELS,
-    MAX_UPLOAD_BYTES,
-    SAMPLE_DATASET_INFO,
-    SAMPLE_DATASET_PATH,
-)
+from src.utils.config import (DEFAULT_SPLIT, LABELS, MAX_UPLOAD_BYTES,
+                              SAMPLE_DATASET_INFO, SAMPLE_DATASET_PATH)
 
 
 def render() -> None:

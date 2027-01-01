@@ -5,7 +5,8 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
-from backend.schemas import ExperimentRequest, LoRAConfig, TrainingConfigRequest
+from backend.schemas import (ExperimentRequest, LoRAConfig,
+                             TrainingConfigRequest)
 from src.services import evaluation as evaluation_service
 from src.services import experiments as experiment_service
 from src.utils.config import MODEL_REGISTRY

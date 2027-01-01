@@ -2,14 +2,13 @@
 
 
 from __future__ import annotations
-from sklearn.metrics import (
-from src.utils.config import LABELS
-"""Classification metrics used for base and fine-tuned model comparison."""
 
-    accuracy_score,
-    confusion_matrix,
-    precision_recall_fscore_support,
-)
+from sklearn.metrics import (LABELS, """Classification, accuracy_score, and,
+                             base, comparison.""", confusion_matrix,
+                             fine-tuned, for, from, import, metrics, model,
+                             precision_recall_fscore_support, src.utils.config,
+                             used)
+
 
 def compute_metrics(gold: list[str], predicted: list[str], labels: tuple[str, ...] = LABELS) -> dict:
     if len(gold) != len(predicted):

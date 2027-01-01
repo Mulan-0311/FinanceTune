@@ -15,9 +15,8 @@ import json
 import math
 from pathlib import Path
 
-import pandas as pd
-
 import ft_common as common
+import pandas as pd
 
 
 def main() -> None:
@@ -53,7 +52,8 @@ def main() -> None:
     tokenizer = common.load_tokenizer(model_id)
     model, device = common.load_model(model_id, lora["mode"])
 
-    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    from peft import (LoraConfig, get_peft_model,
+                      prepare_model_for_kbit_training)
 
     if lora["mode"] == "qlora":
         model = prepare_model_for_kbit_training(model)

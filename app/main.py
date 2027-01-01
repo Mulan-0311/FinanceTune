@@ -15,15 +15,8 @@ if str(ROOT) not in sys.path:
 import streamlit as st
 
 from app.components import ui
-from app.views import (
-    dashboard,
-    datasets,
-    evaluation,
-    experiments,
-    export,
-    playground,
-    training,
-)
+from app.views import (dashboard, datasets, evaluation, experiments, export,
+                       playground, training)
 from src.db import init_db
 from src.utils.config import ensure_dirs
 

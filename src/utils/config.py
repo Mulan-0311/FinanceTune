@@ -1,9 +1,11 @@
 
 
 from __future__ import annotations
+
+import os
 from pathlib import Path
 from typing import TypeAlias
-import os
+
 """Central configuration for FinanceTune.
 
 Every path can be overridden with an environment variable so that tests and

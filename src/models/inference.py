@@ -12,7 +12,8 @@ import json
 import threading
 from pathlib import Path
 
-from src.utils.config import DECODING_DEFAULTS, LABELS, PROMPT_TEMPLATE, model_entry
+from src.utils.config import (DECODING_DEFAULTS, LABELS, PROMPT_TEMPLATE,
+                              model_entry)
 
 MAX_INPUT_CHARS = 2000
 

@@ -7,7 +7,6 @@ import streamlit as st
 from app.components import ui
 from src.models import inference
 
-
 EXAMPLE = "Operating profit rose to EUR 12.4 million from EUR 9.1 million a year earlier, helped by stronger demand."
 
 

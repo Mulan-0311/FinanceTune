@@ -174,9 +174,8 @@ def check_generation(tokenizer) -> None:
 
 
 def check_trainer(tokenizer, workdir: Path) -> None:
-    from transformers import Trainer, TrainingArguments
-
     from peft import LoraConfig, PeftModel, get_peft_model
+    from transformers import Trainer, TrainingArguments
 
     rows = common.TokenizedRows(
         [
@@ -242,9 +241,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        import peft
         import torch
         import transformers
-        import peft
     except ImportError as exc:
         print(f"Cannot run the smoke check: {exc}\nInstall requirements-ml.txt first.")
         return 2

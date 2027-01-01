@@ -8,15 +8,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.utils.config import (
-    ALLOWED_EXTENSIONS,
-    ALLOWED_ENCODINGS,
-    DEFAULT_LABEL_MAP,
-    LABEL_ALIASES,
-    LABELS,
-    MAX_UPLOAD_BYTES,
-    PREVIEW_ROWS,
-)
+from src.utils.config import (ALLOWED_ENCODINGS, ALLOWED_EXTENSIONS,
+                              DEFAULT_LABEL_MAP, LABEL_ALIASES, LABELS,
+                              MAX_UPLOAD_BYTES, PREVIEW_ROWS)
 
 
 class DatasetError(ValueError):
