@@ -147,6 +147,7 @@ def create_experiment(
 
 
 def update_lora_config(experiment_id: str, config: dict) -> dict:
+    """Update the LoRA configuration for an experiment."""
     experiment = get_experiment(experiment_id)
     if not experiment:
         raise ExperimentError("Experiment not found.")
