@@ -23,6 +23,7 @@ ALLOWED_CONTENT_TYPES = {
 
 
 async def _read_upload(upload: UploadFile) -> tuple[str, bytes]:
+    """Read and validate an uploaded file."""
     if upload.content_type and upload.content_type not in ALLOWED_CONTENT_TYPES:
         raise HTTPException(status_code=415, detail="Only CSV files are accepted.")
     data = await upload.read(MAX_UPLOAD_BYTES + 1)
