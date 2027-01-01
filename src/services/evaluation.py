@@ -38,6 +38,7 @@ def _decode_json(value, default=None):
 
 
 def parse_predictions(data: bytes, filename: str) -> list[dict]:
+    """Parse predictions from CSV or JSON/JSONL file."""
     name = (filename or "predictions").lower()
     rows: list[dict] = []
     if name.endswith(".jsonl") or name.endswith(".json"):
