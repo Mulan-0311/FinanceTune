@@ -107,6 +107,7 @@ def read_csv_path(path: str | Path) -> pd.DataFrame:
 
 
 def normalise_label(value: str, label_map: dict[str, str] | None = None) -> str | None:
+    """Normalize a label value using the default and custom label maps."""
     raw = str(value).strip()
     mapping = {**DEFAULT_LABEL_MAP, **LABEL_ALIASES}
     if label_map:
