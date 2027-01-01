@@ -201,6 +201,7 @@ def get_version(version_id: str) -> dict | None:
 
 
 def list_datasets() -> list[dict]:
+    """List all datasets with their latest versions."""
     rows = query("SELECT id FROM datasets ORDER BY created_at DESC")
     datasets = []
     for row in rows:
