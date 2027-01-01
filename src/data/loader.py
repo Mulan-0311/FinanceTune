@@ -100,6 +100,7 @@ def read_csv_bytes(data: bytes, nrows: int | None = None) -> tuple[pd.DataFrame,
 
 
 def read_csv_path(path: str | Path) -> pd.DataFrame:
+    """Read a CSV file from a path into a DataFrame."""
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
     frame.columns = [str(column).strip() for column in frame.columns]
     return frame
