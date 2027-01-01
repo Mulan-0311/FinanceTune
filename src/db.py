@@ -193,6 +193,7 @@ def execute(sql: str, params: tuple | dict = ()) -> None:
 
 
 def log_activity(kind: str, message: str, ref_id: str | None = None) -> None:
+    """Log an activity event to the database."""
     with transaction() as conn:
         conn.execute(
             "INSERT INTO activity (id, kind, ref_id, message, created_at) VALUES (?,?,?,?,?)",
