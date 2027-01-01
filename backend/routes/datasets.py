@@ -43,6 +43,13 @@ async def upload_dataset(
     label_column: str = Form(...),
     label_map: str = Form(""),
 ):
+    """Upload a new dataset and create version 1."""
+    file: UploadFile = File(...),
+    name: str = Form(""),
+    text_column: str = Form(...),
+    label_column: str = Form(...),
+    label_map: str = Form(""),
+):
     filename, data = await _read_upload(file)
     mapping = None
     if label_map.strip():
