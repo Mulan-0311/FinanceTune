@@ -82,6 +82,7 @@ async def upload_dataset(
 
 @router.post("/sample", status_code=201)
 def create_sample():
+    """Create or return the existing sample dataset."""
     try:
         return dataset_service.create_sample_dataset()
     except dataset_service.DatasetServiceError as exc:
