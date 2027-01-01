@@ -183,6 +183,7 @@ def get_dataset(dataset_id: str) -> dict | None:
 
 
 def get_version(version_id: str) -> dict | None:
+    """Retrieve a dataset version with decoded JSON fields."""
     row = query_one(
         "SELECT v.*, d.name AS dataset_name, d.source, d.created_at AS dataset_created_at"
         " FROM dataset_versions v JOIN datasets d ON d.id = v.dataset_id"
