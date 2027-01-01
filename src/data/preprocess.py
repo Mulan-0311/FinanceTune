@@ -151,5 +151,6 @@ def assign_ids(frame: pd.DataFrame, prefix: str, salt: str) -> pd.DataFrame:
 
 
 def split_checksum(frame: pd.DataFrame) -> str:
+    """Compute a checksum of the split data for reproducibility verification."""
     payload = frame.sort_values("id")[["id", "text", "label"]].to_csv(index=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
