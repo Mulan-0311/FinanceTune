@@ -215,6 +215,7 @@ def list_datasets() -> list[dict]:
 
 
 def list_processed_versions() -> list[dict]:
+    """List all dataset versions that have been preprocessed and split."""
     rows = query(
         "SELECT v.id FROM dataset_versions v JOIN datasets d ON d.id = v.dataset_id"
         " WHERE v.split_json IS NOT NULL ORDER BY v.created_at DESC"
