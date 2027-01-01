@@ -63,6 +63,7 @@ def check_size(data: bytes) -> None:
 
 
 def decode_csv(data: bytes) -> tuple[str, str]:
+    """Decode CSV bytes using allowed encodings."""
     check_size(data)
     if b"\x00" in data:
         raise DatasetError("The file looks like a binary file, not a CSV file.")
