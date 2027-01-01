@@ -115,6 +115,7 @@ class SentimentPredictor:
         self.label_token_ids = first_tokens
 
     def predict(self, text: str) -> dict:
+        """Run sentiment prediction on input text."""
         torch = self.torch
         prompt = build_prompt(text)
         messages = [{"role": "user", "content": prompt}]
