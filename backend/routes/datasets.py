@@ -91,11 +91,13 @@ def create_sample():
 
 @router.get("")
 def list_datasets():
+    """List all datasets with their latest versions."""
     return {"datasets": dataset_service.list_datasets()}
 
 
 @router.get("/versions")
 def list_versions():
+    """List all processed dataset versions."""
     return {"versions": dataset_service.list_processed_versions()}
 
 
