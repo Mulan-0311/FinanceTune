@@ -187,6 +187,7 @@ def query_one(sql: str, params: tuple | dict = ()) -> sqlite3.Row | None:
 
 
 def execute(sql: str, params: tuple | dict = ()) -> None:
+    """Execute a non-SELECT statement within a transaction."""
     with transaction() as conn:
         conn.execute(sql, params)
 
