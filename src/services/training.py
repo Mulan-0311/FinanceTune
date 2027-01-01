@@ -35,6 +35,7 @@ def _check_name(filename: str, extensions: tuple[str, ...]) -> None:
 
 
 def _parse_log(data: bytes, filename: str) -> list[dict]:
+    """Parse a training log CSV file into a list of metric dictionaries."""
     _check_name(filename, (".csv",))
     frame, _ = loader.read_csv_bytes(data)
     columns = {str(column).strip().lower(): column for column in frame.columns}
