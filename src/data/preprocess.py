@@ -1,6 +1,10 @@
 """Deterministic preprocessing and stratified splitting."""
 
 from __future__ import annotations
+from typing import Any, Protocol
+
+class Tokenizer(Protocol):
+    def encode(self, text: str) -> list[int]: ...
 
 import hashlib
 import re
