@@ -126,7 +126,7 @@ CREATE TABLE IF NOT EXISTS activity (
 );
 """
 
-_initialised = False
+_initialised: bool = False
 
 
 def now_iso() -> str:
