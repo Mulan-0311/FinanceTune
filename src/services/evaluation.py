@@ -255,6 +255,7 @@ def import_predictions(
 
 
 def get_evaluation(evaluation_id: str) -> dict | None:
+    """Retrieve an evaluation with decoded metrics and decoding JSON."""
     row = query_one("SELECT * FROM evaluations WHERE id = ?", (evaluation_id,))
     if not row:
         return None
