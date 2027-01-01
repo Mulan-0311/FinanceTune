@@ -1,16 +1,16 @@
+
+
+from __future__ import annotations
+from pathlib import Path
+from typing import TypeAlias
+import os
 """Central configuration for FinanceTune.
 
 Every path can be overridden with an environment variable so that tests and
 deployments keep their data separate from the repository.
 """
 
-from __future__ import annotations
-from typing import TypeAlias
-
 PathLike: TypeAlias = str | os.PathLike
-
-import os
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
