@@ -5,8 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
-from backend.schemas import (ExperimentRequest, LoRAConfig,
-                             TrainingConfigRequest)
+from backend.schemas import ExperimentRequest, LoRAConfig, TrainingConfigRequest
 from src.services import evaluation as evaluation_service
 from src.services import experiments as experiment_service
 from src.utils.config import MODEL_REGISTRY
@@ -75,7 +74,9 @@ def download_config(experiment_id: str):
     if not experiment:
         raise HTTPException(status_code=404, detail="Experiment not found.")
     written = experiment_service.write_config_files(experiment)
-    return FileResponse(written["yaml"], media_type="text/yaml", filename="training_config.yaml")
+    return FileResponse(
+        written["yaml"], media_type="text/yaml", filename="training_config.yaml"
+    )
 
 
 @router.get("/experiments/{experiment_id}/notebook")
@@ -85,7 +86,9 @@ def download_notebook(experiment_id: str):
         raise HTTPException(status_code=404, detail="Experiment not found.")
     path = experiment_service.download_paths(experiment)["notebook"]
     return FileResponse(
-        path, media_type="application/x-ipynb+json", filename=f"{experiment_id}_lora_training.ipynb"
+        path,
+        media_type="application/x-ipynb+json",
+        filename=f"{experiment_id}_lora_training.ipynb",
     )
 
 

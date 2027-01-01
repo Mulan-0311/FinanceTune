@@ -1,6 +1,3 @@
-
-
-
 from __future__ import annotations
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -19,7 +16,9 @@ async def _optional_upload(upload: UploadFile | None) -> tuple[str, bytes] | Non
         return None
     data = await upload.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413, detail="The file is larger than the 10 MB limit.")
+        raise HTTPException(
+            status_code=413, detail="The file is larger than the 10 MB limit."
+        )
     return upload.filename, data
 
 

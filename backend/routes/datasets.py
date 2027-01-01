@@ -48,9 +48,13 @@ async def upload_dataset(
         try:
             mapping = json.loads(label_map)
         except ValueError as exc:
-            raise HTTPException(status_code=400, detail="label_map must be a JSON object.") from exc
+            raise HTTPException(
+                status_code=400, detail="label_map must be a JSON object."
+            ) from exc
         if not isinstance(mapping, dict):
-            raise HTTPException(status_code=400, detail="label_map must be a JSON object.")
+            raise HTTPException(
+                status_code=400, detail="label_map must be a JSON object."
+            )
     try:
         result = dataset_service.save_dataset(
             name=name,

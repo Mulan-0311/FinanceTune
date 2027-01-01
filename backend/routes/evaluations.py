@@ -23,7 +23,9 @@ async def import_evaluation(
 ):
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413, detail="The file is larger than the 10 MB limit.")
+        raise HTTPException(
+            status_code=413, detail="The file is larger than the 10 MB limit."
+        )
     try:
         return evaluation_service.import_predictions(
             experiment_id,
@@ -47,9 +49,9 @@ def run_evaluation(request: RunEvaluationRequest):
         raise HTTPException(status_code=503, detail=status["reason"])
     try:
         rows = inference.evaluate_test_split(experiment)
-        payload = "\n".join(
-            __import__("json").dumps(row) for row in rows
-        ).encode("utf-8")
+        payload = "\n".join(__import__("json").dumps(row) for row in rows).encode(
+            "utf-8"
+        )
         return evaluation_service.import_predictions(
             request.experiment_id,
             model_kind=request.model_kind,

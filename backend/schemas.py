@@ -36,8 +36,12 @@ class LoRAConfig(BaseModel):
     learning_rate: float = Field(default=LORA_DEFAULTS["learning_rate"], gt=0, le=0.01)
     epochs: int = Field(default=LORA_DEFAULTS["epochs"], ge=1, le=20)
     batch_size: int = Field(default=LORA_DEFAULTS["batch_size"], ge=1, le=64)
-    gradient_accumulation: int = Field(default=LORA_DEFAULTS["gradient_accumulation"], ge=1, le=64)
-    max_sequence_length: int = Field(default=LORA_DEFAULTS["max_sequence_length"], ge=64, le=2048)
+    gradient_accumulation: int = Field(
+        default=LORA_DEFAULTS["gradient_accumulation"], ge=1, le=64
+    )
+    max_sequence_length: int = Field(
+        default=LORA_DEFAULTS["max_sequence_length"], ge=64, le=2048
+    )
     seed: int = Field(default=LORA_DEFAULTS["seed"], ge=0, le=2**31 - 1)
     target_modules: list[str] | None = Field(default=None, max_length=32)
 
@@ -49,7 +53,11 @@ class LoRAConfig(BaseModel):
         cleaned = []
         for module in value:
             name = module.strip()
-            if not name or len(name) > 80 or not name.replace("_", "").replace(".", "").isalnum():
+            if (
+                not name
+                or len(name) > 80
+                or not name.replace("_", "").replace(".", "").isalnum()
+            ):
                 raise ValueError(f"'{module}' is not a valid module name.")
             cleaned.append(name)
         return cleaned
