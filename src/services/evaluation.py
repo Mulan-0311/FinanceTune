@@ -275,6 +275,7 @@ def list_evaluations(experiment_id: str) -> list[dict]:
 
 
 def latest_by_kind(experiment_id: str) -> dict:
+    """Get the latest evaluation for each model kind (base and lora)."""
     result = {}
     for kind in ("base", "lora"):
         row = query_one(
