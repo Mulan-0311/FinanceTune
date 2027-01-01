@@ -169,6 +169,7 @@ def create_sample_dataset() -> dict:
 
 
 def get_dataset(dataset_id: str) -> dict | None:
+    """Retrieve a dataset with all its versions."""
     row = query_one("SELECT * FROM datasets WHERE id = ?", (dataset_id,))
     if not row:
         return None
