@@ -35,14 +35,18 @@ def test_upload_rejects_empty_and_oversized():
 
 def test_unsupported_label_is_an_error():
     data = b"sentence,label\nRevenue rose,positive\nRevenue fell,negative\nRevenue flat,sideways\n"
-    report = dataset_service.inspect_csv(data, text_column="sentence", label_column="label")
+    report = dataset_service.inspect_csv(
+        data, text_column="sentence", label_column="label"
+    )
     assert report["valid"] is False
     assert any("sideways" in error for error in report["errors"])
 
 
 def test_missing_column_is_an_error():
     data = b"text,label\nhello,positive\n"
-    report = dataset_service.inspect_csv(data, text_column="sentence", label_column="label")
+    report = dataset_service.inspect_csv(
+        data, text_column="sentence", label_column="label"
+    )
     assert report["valid"] is False
     assert any("does not exist" in error for error in report["errors"])
 
@@ -69,9 +73,14 @@ def test_saved_dataset_keeps_checksum_and_original():
 
 def test_numeric_labels_show_a_warning():
     data = b"sentence,label\nRevenue rose,2\nRevenue fell,0\nRevenue flat,1\n"
-    report = dataset_service.inspect_csv(data, text_column="sentence", label_column="label")
+    report = dataset_service.inspect_csv(
+        data, text_column="sentence", label_column="label"
+    )
     assert any("PhraseBank convention" in warning for warning in report["warnings"])
     report_without_map = dataset_service.inspect_csv(
-        data, text_column="sentence", label_column="label", label_map={"2": "positive", "0": "negative", "1": "neutral"}
+        data,
+        text_column="sentence",
+        label_column="label",
+        label_map={"2": "positive", "0": "negative", "1": "neutral"},
     )
     assert report_without_map["labels"] == {"negative": 1, "neutral": 1, "positive": 1}

@@ -34,7 +34,9 @@ def adapter_zip() -> bytes:
     with zipfile.ZipFile(buffer, "w") as archive:
         archive.writestr(
             "adapter_config.json",
-            json.dumps({"base_model_name_or_path": DEFAULT_MODEL_ID, "r": 16, "lora_alpha": 32}),
+            json.dumps(
+                {"base_model_name_or_path": DEFAULT_MODEL_ID, "r": 16, "lora_alpha": 32}
+            ),
         )
         archive.writestr("adapter_model.safetensors", b"not-a-real-tensor")
     return buffer.getvalue()
@@ -45,8 +47,21 @@ def predictions_for(version, mode="correct"):
     lines = []
     for _, row in frame.iterrows():
         gold = str(row["label"])
-        pred = gold if mode == "correct" else ("negative" if gold != "negative" else "positive")
-        lines.append(json.dumps({"id": str(row["id"]), "text": str(row["text"]), "gold": gold, "pred": pred}))
+        pred = (
+            gold
+            if mode == "correct"
+            else ("negative" if gold != "negative" else "positive")
+        )
+        lines.append(
+            json.dumps(
+                {
+                    "id": str(row["id"]),
+                    "text": str(row["text"]),
+                    "gold": gold,
+                    "pred": pred,
+                }
+            )
+        )
     return "\n".join(lines).encode("utf-8")
 
 
@@ -73,7 +88,9 @@ def test_upload_rejects_non_csv():
 
 
 def test_upload_requires_mapping():
-    response = client.post("/datasets/upload", files={"file": ("d.csv", b"a,b\n1,2\n", "text/csv")})
+    response = client.post(
+        "/datasets/upload", files={"file": ("d.csv", b"a,b\n1,2\n", "text/csv")}
+    )
     assert response.status_code == 422
 
 
@@ -100,7 +117,13 @@ def test_preprocess_endpoint(prepared_version):
 def test_preprocess_rejects_bad_proportions(prepared_version):
     response = client.post(
         f"/datasets/versions/{prepared_version['id']}/preprocess",
-        json={"text_column": "sentence", "label_column": "label", "train": 0.7, "validation": 0.2, "test": 0.2},
+        json={
+            "text_column": "sentence",
+            "label_column": "label",
+            "train": 0.7,
+            "validation": 0.2,
+            "test": 0.2,
+        },
     )
     assert response.status_code == 422
 
@@ -171,13 +194,25 @@ def test_evaluation_import_and_comparison(experiment, prepared_version):
     base = client.post(
         "/evaluation/import",
         data={"experiment_id": experiment["id"], "model_kind": "base"},
-        files={"file": ("base.jsonl", predictions_for(prepared_version), "application/octet-stream")},
+        files={
+            "file": (
+                "base.jsonl",
+                predictions_for(prepared_version),
+                "application/octet-stream",
+            )
+        },
     )
     assert base.status_code == 201, base.text
     tuned = client.post(
         "/evaluation/import",
         data={"experiment_id": experiment["id"], "model_kind": "lora"},
-        files={"file": ("lora.jsonl", predictions_for(prepared_version), "application/octet-stream")},
+        files={
+            "file": (
+                "lora.jsonl",
+                predictions_for(prepared_version),
+                "application/octet-stream",
+            )
+        },
     )
     assert tuned.status_code == 201, tuned.text
     assert tuned.json()["metrics"]["accuracy"] == 1.0
@@ -194,7 +229,11 @@ def test_evaluation_rejects_wrong_gold(experiment, prepared_version):
     frame = dataset_service.test_split(prepared_version)
     row = frame.iloc[0]
     payload = json.dumps(
-        {"id": str(row["id"]), "gold": "negative" if row["label"] != "negative" else "positive", "pred": "neutral"}
+        {
+            "id": str(row["id"]),
+            "gold": "negative" if row["label"] != "negative" else "positive",
+            "pred": "neutral",
+        }
     ).encode("utf-8")
     response = client.post(
         "/evaluation/import",
@@ -205,11 +244,15 @@ def test_evaluation_rejects_wrong_gold(experiment, prepared_version):
 
 
 def test_predict_validates_input(experiment):
-    response = client.post("/predict", json={"experiment_id": experiment["id"], "text": ""})
+    response = client.post(
+        "/predict", json={"experiment_id": experiment["id"], "text": ""}
+    )
     assert response.status_code == 422
 
     long_text = "word " * 600
-    response = client.post("/predict", json={"experiment_id": experiment["id"], "text": long_text})
+    response = client.post(
+        "/predict", json={"experiment_id": experiment["id"], "text": long_text}
+    )
     assert response.status_code == 422
 
 
@@ -217,7 +260,8 @@ def test_predict_reports_missing_runtime(experiment):
     from src.models.inference import runtime_status
 
     response = client.post(
-        "/predict", json={"experiment_id": experiment["id"], "text": "Operating profit rose 4%."}
+        "/predict",
+        json={"experiment_id": experiment["id"], "text": "Operating profit rose 4%."},
     )
     if runtime_status()["available"]:
         assert response.status_code in (200, 503)
@@ -227,5 +271,7 @@ def test_predict_reports_missing_runtime(experiment):
 
 
 def test_unknown_experiment_returns_404():
-    response = client.post("/predict", json={"experiment_id": "exp_missing", "text": "hello"})
+    response = client.post(
+        "/predict", json={"experiment_id": "exp_missing", "text": "hello"}
+    )
     assert response.status_code == 404

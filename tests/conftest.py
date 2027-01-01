@@ -19,13 +19,13 @@ def temp_db():
     """Provide a temporary database for testing."""
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
         db_path = f.name
-    
+
     # Set environment variable for test database
     old_db_path = os.environ.get("FINANCETUNE_DB_PATH")
     os.environ["FINANCETUNE_DB_PATH"] = db_path
-    
+
     yield db_path
-    
+
     # Cleanup
     if old_db_path:
         os.environ["FINANCETUNE_DB_PATH"] = old_db_path

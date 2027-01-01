@@ -26,13 +26,17 @@ def test_split_is_reproducible_and_disjoint():
 
 def test_split_requires_proportions_to_sum_to_one():
     with pytest.raises(ValueError):
-        preprocess.split_frame(make_frame(), "label", train=0.7, validation=0.1, test=0.1)
+        preprocess.split_frame(
+            make_frame(), "label", train=0.7, validation=0.1, test=0.1
+        )
 
 
 def test_small_class_falls_back_to_random_split():
     frame = pd.DataFrame(
-        {"text": [f"sentence {index}" for index in range(40)],
-         "label": ["negative", "neutral", "positive"] + ["positive"] * 37}
+        {
+            "text": [f"sentence {index}" for index in range(40)],
+            "label": ["negative", "neutral", "positive"] + ["positive"] * 37,
+        }
     )
     train, validation, test, meta = preprocess.split_frame(frame, "label", seed=7)
     assert meta["stratified"] is False
@@ -60,5 +64,7 @@ def test_ids_are_stable_and_checkums_change_with_data():
     assert list(first["id"]) == list(second["id"])
     assert preprocess.split_checksum(first) == preprocess.split_checksum(second)
     changed = first.copy()
-    changed.loc[0, "label"] = "positive" if changed.loc[0, "label"] != "positive" else "negative"
+    changed.loc[0, "label"] = (
+        "positive" if changed.loc[0, "label"] != "positive" else "negative"
+    )
     assert preprocess.split_checksum(changed) != preprocess.split_checksum(first)
